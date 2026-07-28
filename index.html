@@ -2,422 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pransu Mishra | Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Inter,sans-serif;
-}
-
-body{
-
-background:#040816;
-overflow:hidden;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-color:white;
-
-}
-
-body::before{
-
-content:"";
-
-position:absolute;
-
-width:200%;
-height:200%;
-
-background:
-
-radial-gradient(circle at 20% 20%,#00E5FF33,transparent 20%),
-
-radial-gradient(circle at 80% 40%,#8B5CF633,transparent 20%),
-
-radial-gradient(circle at 50% 90%,#00ff8830,transparent 25%);
-
-animation:bgMove 18s linear infinite;
-
-}
-
-@keyframes bgMove{
-
-0%{transform:translate(-5%,-5%) rotate(0deg);}
-
-100%{transform:translate(5%,5%) rotate(360deg);}
-
-}
-
-canvas{
-
-position:absolute;
-top:0;
-left:0;
-
-}
-
-.container{
-
-position:relative;
-z-index:10;
-
-width:90%;
-max-width:850px;
-
-padding:60px;
-
-backdrop-filter:blur(20px);
-
-background:rgba(255,255,255,.06);
-
-border:1px solid rgba(255,255,255,.15);
-
-border-radius:30px;
-
-text-align:center;
-
-box-shadow:0 25px 60px rgba(0,0,0,.4);
-
-}
-
-h1{
-
-font-size:58px;
-
-font-weight:800;
-
-margin-bottom:10px;
-
-background:linear-gradient(90deg,#00E5FF,#8B5CF6);
-
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
-
-}
-
-h2{
-
-font-size:20px;
-font-weight:400;
-opacity:.8;
-margin-bottom:35px;
-
-}
-
-#message{
-
-font-size:20px;
-margin:20px 0;
-color:#00E5FF;
-
-height:28px;
-
-transition:.5s;
-
-}
-
-.progress{
-
-width:100%;
-height:12px;
-background:#222;
-border-radius:20px;
-overflow:hidden;
-
-margin:25px auto;
-
-}
-
-.bar{
-
-height:100%;
-
-width:0%;
-
-background:linear-gradient(90deg,#00E5FF,#8B5CF6);
-
-animation:loading 12s linear infinite;
-
-}
-
-@keyframes loading{
-
-0%{width:0;}
-
-100%{width:100%;}
-
-}
-
-.count{
-
-display:grid;
-grid-template-columns:repeat(4,1fr);
-
-gap:15px;
-
-margin-top:30px;
-
-}
-
-.box{
-
-padding:18px;
-
-border-radius:20px;
-
-background:rgba(255,255,255,.08);
-
-}
-
-.box h3{
-
-font-size:34px;
-
-}
-
-.box span{
-
-opacity:.7;
-
-font-size:14px;
-
-}
-
-.clock{
-
-margin-top:30px;
-
-font-size:18px;
-
-letter-spacing:2px;
-
-opacity:.8;
-
-}
-
-footer{
-
-margin-top:40px;
-
-opacity:.6;
-
-font-size:14px;
-
-}
-
-@media(max-width:768px){
-
-h1{
-
-font-size:38px;
-
-}
-
-.count{
-
-grid-template-columns:repeat(2,1fr);
-
-}
-
-.container{
-
-padding:30px;
-
-}
-
-}
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#050816;color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:
+radial-gradient(circle at 20% 20%,rgba(0,229,255,.18),transparent 25%),
+radial-gradient(circle at 80% 30%,rgba(139,92,246,.18),transparent 30%),
+radial-gradient(circle at 50% 80%,rgba(34,197,94,.12),transparent 25%);
+filter:blur(40px);z-index:-2}
+canvas{position:fixed;inset:0;z-index:-1}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;padding:18px 8%;backdrop-filter:blur(10px);background:#050816aa}
+nav a{color:#fff;text-decoration:none;margin-left:20px}
+section{padding:110px 8%}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(3rem,8vw,5.8rem)}
+.grad{background:linear-gradient(90deg,#00e5ff,#8b5cf6);-webkit-background-clip:text;color:transparent}
+p{color:#a9b3c7;max-width:700px;line-height:1.7;margin-top:18px}
+.btn{display:inline-block;margin-top:30px;padding:14px 28px;border-radius:40px;background:#00e5ff;color:#00131a;font-weight:700;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#ffffff10;border:1px solid #ffffff18;padding:24px;border-radius:20px;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:#00e5ff}
+h2{font-size:2.4rem;margin-bottom:25px}
+footer{text-align:center;padding:40px;color:#8ea0bf}
+.tag{display:inline-block;padding:6px 12px;border:1px solid #00e5ff55;border-radius:999px;color:#00e5ff;margin:6px;font-size:.85rem}
 </style>
-
 </head>
-
 <body>
+<canvas id="bg"></canvas>
+<nav><b>PRANSU</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
 
-<canvas id="canvas"></canvas>
+<section class="hero">
+<h1>Hi, I'm <span class="grad">Pransu Mishra</span></h1>
+<p>Software Developer • IoT Innovator • Entrepreneur • Student Leader from Mumbai. Building KAVYNX and impactful technology products.</p>
+<a class="btn" href="#projects">Explore My Work</a>
+</section>
 
-<div class="container">
-
-<h1>Portfolio Coming Soon</h1>
-
-<h2>Crafting something extraordinary...</h2>
-
-<div id="message"></div>
-
-<div class="progress">
-
-<div class="bar"></div>
-
+<section id="about">
+<h2>About</h2>
+<div class="grid">
+<div class="card"><h3>Developer</h3><p>Passionate about full-stack development, UI/UX and modern web experiences.</p></div>
+<div class="card"><h3>IoT Innovator</h3><p>Creator of KAVYNX Smart Helmet with accident detection and emergency response features.</p></div>
+<div class="card"><h3>Leader</h3><p>Worked with UTKARSHA, Cyber Drishti, NSS, Entrepreneurship Cell and student initiatives.</p></div>
 </div>
+</section>
 
-<div class="count">
-
-<div class="box">
-<h3 id="days">00</h3>
-<span>Days</span>
+<section id="projects">
+<h2>Featured Projects</h2>
+<div class="grid">
+<div class="card"><h3>KAVYNX Smart Helmet</h3><p>AI + IoT safety helmet with accident detection, SOS, BLE communication and rider monitoring.</p></div>
+<div class="card"><h3>Campus Connect</h3><p>College platform connecting students, clubs and announcements.</p></div>
+<div class="card"><h3>Magazine Design</h3><p>Designed professional college magazines, reports and event branding.</p></div>
+<div class="card"><h3>Cyber Drishti</h3><p>Cyber awareness initiative and community outreach.</p></div>
 </div>
+</section>
 
-<div class="box">
-<h3 id="hours">00</h3>
-<span>Hours</span>
-</div>
+<section>
+<h2>Skills</h2>
+<span class="tag">JavaScript</span>
+<span class="tag">React</span>
+<span class="tag">Next.js</span>
+<span class="tag">Python</span>
+<span class="tag">C/C++</span>
+<span class="tag">ESP32</span>
+<span class="tag">Firebase</span>
+<span class="tag">Tailwind CSS</span>
+<span class="tag">Figma</span>
+</section>
 
-<div class="box">
-<h3 id="minutes">00</h3>
-<span>Minutes</span>
-</div>
+<section id="contact">
+<h2>Let's Build Something Great</h2>
+<p>Open for internships, collaborations and startup opportunities.</p>
+<p>Email: hello@pransumishra.dev</p>
+<p>LinkedIn: linkedin.com/in/pransu-mishra-b663873b7</p>
+</section>
 
-<div class="box">
-<h3 id="seconds">00</h3>
-<span>Seconds</span>
-</div>
-
-</div>
-
-<div class="clock" id="clock"></div>
-
-<footer>
-
-© 2026 Pransu Mishra • Building the Future
-
-</footer>
-
-</div>
+<footer>© <span id="y"></span> Pransu Mishra</footer>
 
 <script>
-
-const launchDate=new Date("December 31, 2026 23:59:59").getTime();
-
-setInterval(()=>{
-
-const now=new Date().getTime();
-
-const gap=launchDate-now;
-
-document.getElementById("days").innerHTML=Math.floor(gap/(1000*60*60*24));
-
-document.getElementById("hours").innerHTML=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
-
-document.getElementById("minutes").innerHTML=Math.floor((gap%(1000*60*60))/(1000*60));
-
-document.getElementById("seconds").innerHTML=Math.floor((gap%(1000*60))/1000);
-
-},1000);
-
-setInterval(()=>{
-
-const t=new Date();
-
-document.getElementById("clock").innerHTML=t.toLocaleTimeString();
-
-},1000);
-
-const msgs=[
-
-"Designing a premium experience...",
-
-"Building futuristic UI...",
-
-"Optimizing every pixel...",
-
-"Creating something unforgettable...",
-
-"Almost there...",
-
-"Launching soon..."
-
-];
-
-let i=0;
-
-setInterval(()=>{
-
-document.getElementById("message").innerHTML=msgs[i];
-
-i=(i+1)%msgs.length;
-
-},2500);
-
-const canvas=document.getElementById("canvas");
-
-const ctx=canvas.getContext("2d");
-
-canvas.width=window.innerWidth;
-
-canvas.height=window.innerHeight;
-
-let particles=[];
-
-for(let i=0;i<120;i++){
-
-particles.push({
-
-x:Math.random()*canvas.width,
-
-y:Math.random()*canvas.height,
-
-r:Math.random()*2,
-
-dx:(Math.random()-.5),
-
-dy:(Math.random()-.5)
-
-});
-
+document.getElementById("y").textContent=new Date().getFullYear();
+const c=document.getElementById("bg"),x=c.getContext("2d");
+function r(){c.width=innerWidth;c.height=innerHeight}r();onresize=r;
+let p=[...Array(90)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5),vy:(Math.random()-.5)}));
+(function a(){
+x.clearRect(0,0,c.width,c.height);
+x.fillStyle="#00e5ff";
+for(let i of p){
+i.x+=i.vx;i.y+=i.vy;
+if(i.x<0)i.x=c.width;if(i.x>c.width)i.x=0;
+if(i.y<0)i.y=c.height;if(i.y>c.height)i.y=0;
+x.beginPath();x.arc(i.x,i.y,1.6,0,6.28);x.fill();
 }
-
-function animate(){
-
-ctx.clearRect(0,0,canvas.width,canvas.height);
-
-ctx.fillStyle="#00E5FF";
-
-particles.forEach(p=>{
-
-ctx.beginPath();
-
-ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-
-ctx.fill();
-
-p.x+=p.dx;
-
-p.y+=p.dy;
-
-if(p.x<0)p.x=canvas.width;
-
-if(p.x>canvas.width)p.x=0;
-
-if(p.y<0)p.y=canvas.height;
-
-if(p.y>canvas.height)p.y=0;
-
-});
-
-requestAnimationFrame(animate);
-
-}
-
-animate();
-
-window.onresize=()=>{
-
-canvas.width=window.innerWidth;
-
-canvas.height=window.innerHeight;
-
-};
-
+requestAnimationFrame(a);
+})();
 </script>
-
 </body>
 </html>
