@@ -358,15 +358,17 @@ export function CatCompanion() {
           <path
             d="M17 37 C7 35, 5 18, 14 13 C19 10, 24 13, 22 17"
             stroke="#3b82f6"
-            strokeWidth="6"
+            strokeWidth="5.2"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-tail-run"
           />
           <path
             d="M17 37 C7 35, 5 18, 14 13 C19 10, 24 13, 22 17"
             stroke="#141a23"
-            strokeWidth="3.2"
+            strokeWidth="2.4"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-tail-run"
           />
 
@@ -374,30 +376,34 @@ export function CatCompanion() {
           <path
             d="M23 46 L19 60"
             stroke="#3b82f6"
-            strokeWidth="5.5"
+            strokeWidth="4.8"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-leg-b"
           />
           <path
             d="M23 46 L19 60"
             stroke="#141a23"
-            strokeWidth="3"
+            strokeWidth="2.2"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-leg-b"
           />
 
           <path
             d="M44 46 L48 60"
             stroke="#3b82f6"
-            strokeWidth="5.5"
+            strokeWidth="4.8"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-leg-a"
           />
           <path
             d="M44 46 L48 60"
             stroke="#141a23"
-            strokeWidth="3"
+            strokeWidth="2.2"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-leg-a"
           />
 
@@ -410,37 +416,42 @@ export function CatCompanion() {
             rx="10"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
           />
 
           {/* Front legs */}
           <path
             d="M28 47 L26 61"
             stroke="#3b82f6"
-            strokeWidth="5.5"
+            strokeWidth="4.8"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-leg-a"
           />
           <path
             d="M28 47 L26 61"
             stroke="#141a23"
-            strokeWidth="3"
+            strokeWidth="2.2"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-leg-a"
           />
 
           <path
             d="M49 46 L53 59"
             stroke="#3b82f6"
-            strokeWidth="5.5"
+            strokeWidth="4.8"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-leg-b"
           />
           <path
             d="M49 46 L53 59"
             stroke="#141a23"
-            strokeWidth="3"
+            strokeWidth="2.2"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-leg-b"
           />
 
@@ -451,22 +462,25 @@ export function CatCompanion() {
             r="12"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
           />
           {/* Ears */}
           <polygon
             points="41,17 43,7 49,14"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
           />
           <polygon
             points="51,14 57,7 59,17"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
           />
 
           {/* Big round white eyes + dark pupils + shine dot */}
@@ -507,15 +521,17 @@ export function CatCompanion() {
           <path
             d="M25 53 C12 52, 10 35, 19 30 C23 28, 25 31, 23 34"
             stroke="#3b82f6"
-            strokeWidth="6"
+            strokeWidth="5.2"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-tail-sit"
           />
           <path
             d="M25 53 C12 52, 10 35, 19 30 C23 28, 25 31, 23 34"
             stroke="#141a23"
-            strokeWidth="3.2"
+            strokeWidth="2.4"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
             className="cat-tail-sit"
           />
 
@@ -528,21 +544,24 @@ export function CatCompanion() {
             rx="11"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
           />
 
           {/* Short thin front legs */}
           <path
             d="M31 54 L31 62 M41 54 L41 62"
             stroke="#3b82f6"
-            strokeWidth="5"
+            strokeWidth="4.4"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
           <path
             d="M31 54 L31 62 M41 54 L41 62"
             stroke="#141a23"
-            strokeWidth="2.6"
+            strokeWidth="2"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
 
           {/* Head */}
@@ -552,7 +571,8 @@ export function CatCompanion() {
             r="12.5"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
           />
 
           {/* Triangular ears */}
@@ -560,15 +580,17 @@ export function CatCompanion() {
             points="26,16 28,6 34,13"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
           />
           <polygon
             points="38,13 44,6 46,16"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
           />
 
           {/* Blinking white eyes + dark pupils + shine dot */}
@@ -615,20 +637,23 @@ export function CatCompanion() {
             ry="11"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
           />
           {/* Curled tail */}
           <path
             d="M20 52 C14 48, 17 39, 25 41"
             stroke="#3b82f6"
-            strokeWidth="5.5"
+            strokeWidth="4.8"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
           <path
             d="M20 52 C14 48, 17 39, 25 41"
             stroke="#141a23"
-            strokeWidth="3"
+            strokeWidth="2.2"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
           {/* Head tucked */}
           <circle
@@ -637,22 +662,25 @@ export function CatCompanion() {
             r="10"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="2"
+            strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
           />
           {/* Ears */}
           <polygon
             points="36,36 38,29 42,34"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="1.8"
+            strokeWidth="1.6"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
           />
           <polygon
             points="46,34 50,29 52,36"
             fill="#141a23"
             stroke="#3b82f6"
-            strokeWidth="1.8"
+            strokeWidth="1.6"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
           />
           {/* Closed sleeping eyes */}
           <path
