@@ -53,7 +53,7 @@ export const botFaqItems: BotFaqItem[] = [
     id: "about",
     question: "Who is Pransu?",
     answer:
-      "Pransu Mishra is a software developer, researcher, IoT innovator, entrepreneur and student leader from Mumbai. He builds technology products that mix software, hardware and design, including the KAVYNX Smart Helmet.",
+      "Pransu Mishra is Co-Founder of Campus Connect, a software developer, researcher, IoT innovator, entrepreneur and student leader from Mumbai. He builds technology products that mix software, hardware and design, including the KAVYNX Smart Helmet.",
     keywords: ["who", "pransu", "about", "introduce", "yourself", "background"],
   },
   {
@@ -74,10 +74,36 @@ export const botFaqItems: BotFaqItem[] = [
     actions: [{ label: "See projects", href: "#projects" }],
   },
   {
+    id: "campusconnect",
+    question: "What is Campus Connect?",
+    answer:
+      "Campus Connect is a unified campus platform that Pransu co-founded. It brings attendance, academics, student engagement, digital IDs and college administration into one app.",
+    keywords: [
+      "campus",
+      "connect",
+      "campusconnect",
+      "cofounder",
+      "co-founder",
+      "college",
+      "attendance",
+      "academics",
+      "digital",
+      "id",
+      "app",
+      "edtech",
+    ],
+    actions: [
+      ...(contactData.campusConnectUrl
+        ? [{ label: "Visit Campus Connect", href: contactData.campusConnectUrl }]
+        : []),
+      { label: "See projects", href: "#projects" },
+    ],
+  },
+  {
     id: "projects",
     question: "What projects has he built?",
     answer:
-      "Featured work: KAVYNX Smart Helmet, Campus Connect (a platform for students, clubs and announcements), MoveON (an Indian ride-hailing startup), Magazine Design (college magazines, reports and event branding) and Cyber Drishti (a cyber awareness initiative).",
+      "Featured work: KAVYNX Smart Helmet, Campus Connect (a campus platform he co-founded, covering attendance, academics, student engagement, digital IDs and administration), MoveON (an Indian ride-hailing startup), Magazine Design (college magazines, reports and event branding) and Cyber Drishti (a cyber awareness initiative).",
     keywords: [
       "project",
       "projects",

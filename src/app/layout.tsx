@@ -69,6 +69,7 @@ const sameAsProfiles = [
   contactData.instagram,
   contactData.x,
   contactData.medium,
+  contactData.campusConnectUrl,
   contactData.github,
 ].filter(Boolean);
 
@@ -84,7 +85,12 @@ const jsonLd = {
       url: siteConfig.url,
       image: `${siteConfig.url}/pransu.jpg`,
       email: contactData.email,
-      jobTitle: "Software Developer, Researcher & IoT Innovator",
+      jobTitle: ["Software Developer", "Researcher", "Co-Founder"],
+      worksFor: {
+        "@type": "Organization",
+        name: "Campus Connect",
+        url: contactData.campusConnectUrl,
+      },
       description: siteConfig.description,
       knowsAbout: [
         "Ethical AI",

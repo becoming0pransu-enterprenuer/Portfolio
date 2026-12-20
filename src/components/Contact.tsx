@@ -19,6 +19,11 @@ export function Contact() {
             <h2 className="relative font-heading text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
               {contactData.heading}
             </h2>
+            {contactData.roleLine && (
+              <p className="relative mt-2 text-sm font-medium text-[var(--blue2)]">
+                {contactData.roleLine}
+              </p>
+            )}
             <p className="relative mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--muted)] sm:text-base">
               {contactData.subtext}
             </p>
@@ -120,6 +125,29 @@ export function Contact() {
                     <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
                   </svg>
                   <span>Medium</span>
+                </a>
+              )}
+
+              {contactData.campusConnectUrl && (
+                <a
+                  href={contactData.campusConnectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Campus Connect website"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface2)] px-6 py-3.5 text-sm font-semibold text-[var(--text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--blue)] hover:text-[var(--blue2)]"
+                >
+                  <svg
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                  <span>Campus Connect</span>
                 </a>
               )}
 

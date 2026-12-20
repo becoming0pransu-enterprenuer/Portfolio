@@ -39,10 +39,14 @@ export interface TimelineItem {
 export interface ProjectItem {
   id: string;
   title: string;
+  role?: string;
+  status?: string;
   description: string;
   icon: string;
   tech: string[];
+  stack?: string[];
   featured?: boolean;
+  liveUrl?: string;
   github?: string;
   demo?: string;
 }
@@ -87,12 +91,13 @@ export interface CertificationItem {
 
 export const siteConfig = {
   brand: "PRANSU",
-  title: "Pransu Mishra | Software Developer, Researcher & IoT Innovator",
+  title: "Pransu Mishra | Co-Founder of Campus Connect & Developer",
   description:
-    "Pransu Mishra — Software Developer, Researcher, IoT Innovator, and Student Intern at B. K. Birla Night College, Kalyan (Mumbai). Building KAVYNX Smart Helmet and ethical AI research.",
+    "Pransu Mishra — Co-Founder of Campus Connect, Software Developer, Researcher & IoT Innovator from Mumbai, building KAVYNX Smart Helmet and EdTech apps.",
   keywords: [
     "Pransu Mishra",
     "Pransu Bharat Mishra",
+    "Campus Connect Co-Founder",
     "Pransu Mishra portfolio",
     "Pransu Mishra developer",
     "Pransu Mishra researcher",
@@ -129,10 +134,11 @@ export const heroData = {
     "Software Developer",
     "IoT Innovator",
     "Researcher",
+    "Co-Founder",
     "Entrepreneur",
     "Student Leader",
   ],
-  lead: "Pransu Mishra is a Software Developer, Researcher, and IoT Innovator from Mumbai, Maharashtra, India. Building KAVYNX Smart Helmet, Campus Connect, and ethical AI research.",
+  lead: "Pransu Mishra is Co-Founder of Campus Connect, a Software Developer, Researcher, and IoT Innovator from Mumbai, Maharashtra, India. Building KAVYNX Smart Helmet and ethical AI research.",
   primaryCta: { label: "Explore My Work", href: "#projects" },
   secondaryCta: { label: "Let's Talk", href: "#contact" },
   stats: [
@@ -171,7 +177,7 @@ export const aboutData = {
     {
       title: "Leader",
       description:
-        "Entrepreneurship Cell Co-ordinator and active contributor across UTKARSHA, Cyber Drishti, and NSS.",
+        "Entrepreneurship Cell Co-ordinator and active contributor across UTKARSHA, Cyber Drishti, and NSS. Co-founder of Campus Connect.",
       icon: "users",
     },
     {
@@ -247,6 +253,13 @@ export const leadershipData = {
   heading: "Communities & initiatives.",
   items: [
     {
+      organization: "Campus Connect",
+      role: "Co-Founder",
+      period: "Live Product",
+      description:
+        "Co-founded a unified campus platform for attendance, academics, student engagement, digital IDs and college administration.",
+    },
+    {
       organization: "Entrepreneurship Cell",
       role: "Co-ordinator (B. K. Birla Night College, Kalyan)",
       period: "June 2026 – Present",
@@ -295,10 +308,15 @@ export const projectsData = {
     {
       id: "campus-connect",
       title: "Campus Connect",
+      role: "Co-Founder",
+      status: "Live",
       description:
-        "Student-focused digital platform designed to improve access to academic information, clubs, and campus activities.",
+        "A unified campus platform that brings a student's college life into one app: intelligent attendance, academics, student engagement, digital IDs and college administration.",
       icon: "🎓",
-      tech: ["Next.js", "React", "Tailwind CSS", "Firebase"],
+      tech: ["Co-Founder", "EdTech", "Campus Platform"],
+      stack: [],
+      featured: true,
+      liveUrl: "https://campusconnect.indevs.in/",
       github: "",
       demo: "",
     },
@@ -441,6 +459,7 @@ export const certificationsData = {
 export const contactData = {
   tag: "Contact",
   heading: "Let's build something great",
+  roleLine: "Co-Founder, Campus Connect",
   subtext:
     "Reach out to Pransu Mishra — open for internships, collaborations and startup opportunities.",
   email: "becoming0pransu@gmail.com",
@@ -448,6 +467,7 @@ export const contactData = {
   instagram: "https://www.instagram.com/whyalways.pransu/",
   x: "https://x.com/becoming_pransu",
   medium: "https://medium.com/@becoming0pransu",
+  campusConnectUrl: "https://campusconnect.indevs.in/",
   /** Add your GitHub profile URL or Resume PDF URL below to automatically render those buttons */
   github: "",
   resumeUrl: "",
