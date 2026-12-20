@@ -345,6 +345,8 @@ export const contactData = {
   email: "becoming0pransu@gmail.com",
   linkedin: "https://www.linkedin.com/in/pransu-mishra-b663873b7",
   instagram: "https://www.instagram.com/whyalways.pransu/",
+  x: "https://x.com/becoming_pransu",
+  medium: "https://medium.com/@becoming0pransu",
   /** Add your GitHub profile URL or Resume PDF URL below to automatically render those buttons */
   github: "",
   resumeUrl: "",

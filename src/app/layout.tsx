@@ -62,6 +62,8 @@ export const metadata: Metadata = {
 const sameAsProfiles = [
   contactData.linkedin,
   contactData.instagram,
+  contactData.x,
+  contactData.medium,
   contactData.github,
 ].filter(Boolean);
 

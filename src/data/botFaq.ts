@@ -14,7 +14,7 @@ export interface BotFaqItem {
 }
 
 export const botGreeting =
-  "Hi! I'm Pransu's portfolio assistant. Ask me about his projects, skills or how to reach him.";
+  "Hi, I am Chandragupta. How can I help you?";
 
 export const botFallback: { answer: string; actions: BotAction[] } = {
   answer:
@@ -39,6 +39,8 @@ const contactActions: BotAction[] = [
   ...(contactData.instagram
     ? [{ label: "Instagram", href: contactData.instagram }]
     : []),
+  ...(contactData.x ? [{ label: "X", href: contactData.x }] : []),
+  ...(contactData.medium ? [{ label: "Medium", href: contactData.medium }] : []),
   ...(contactData.github ? [{ label: "GitHub", href: contactData.github }] : []),
 ];
 
@@ -169,7 +171,7 @@ export const botFaqItems: BotFaqItem[] = [
   {
     id: "contact",
     question: "How can I contact him?",
-    answer: `You can email ${contactData.email}, message him on LinkedIn, or reach out on Instagram (@whyalways.pransu).`,
+    answer: `You can email ${contactData.email}, message him on LinkedIn, or connect on Instagram (@whyalways.pransu), X, and Medium.`,
     keywords: [
       "contact",
       "email",
@@ -179,6 +181,9 @@ export const botFaqItems: BotFaqItem[] = [
       "linkedin",
       "instagram",
       "insta",
+      "x",
+      "twitter",
+      "medium",
       "message",
       "dm",
     ],
