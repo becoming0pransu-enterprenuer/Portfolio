@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { COMMAND_PALETTE_EVENT } from "@/components/CommandPalette";
 import { CAT_CONFIG } from "@/data/cat";
 import { navItems, siteConfig } from "@/data/portfolio";
 
@@ -72,7 +73,7 @@ export function Sidebar() {
     >
       {/* Top / Brand + Nav */}
       <div className="flex flex-col min-[861px]:pt-9">
-        <div className="flex items-center justify-between px-5 py-3.5 min-[861px]:px-7 min-[861px]:py-0 min-[861px]:pb-8">
+        <div className="flex items-center justify-between px-5 py-3.5 min-[861px]:px-7 min-[861px]:py-0 min-[861px]:pb-6">
           <a
             href="#home"
             aria-label="Pransu Mishra — Home"
@@ -81,6 +82,16 @@ export function Sidebar() {
             {siteConfig.brand}
             <span className="text-[var(--blue)]">.</span>
           </a>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(COMMAND_PALETTE_EVENT))}
+            aria-label="Open command palette"
+            title="Quick search (Ctrl+K)"
+            className="hidden items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface2)] px-2 py-1 text-[11px] font-medium text-[var(--muted)] transition-colors hover:border-[var(--blue)] hover:text-[var(--text)] min-[861px]:inline-flex"
+          >
+            <span>⌘K</span>
+          </button>
 
           {/* Compact mobile status indicator */}
           <span className="inline-flex items-center gap-2 text-xs text-[var(--muted)] min-[861px]:hidden">

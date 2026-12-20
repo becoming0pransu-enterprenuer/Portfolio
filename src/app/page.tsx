@@ -2,6 +2,7 @@ import { About } from "@/components/About";
 import { CatCompanionLoader } from "@/components/CatCompanionLoader";
 import { Certifications } from "@/components/Certifications";
 import { ChatBotLoader } from "@/components/ChatBotLoader";
+import { CommandPalette } from "@/components/CommandPalette";
 import { Contact } from "@/components/Contact";
 import { CursorGlow } from "@/components/CursorGlow";
 import { Education } from "@/components/Education";
@@ -9,6 +10,7 @@ import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
 import { Research } from "@/components/Research";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { Sidebar } from "@/components/Sidebar";
 import { Skills } from "@/components/Skills";
 import { Timeline } from "@/components/Timeline";
@@ -17,6 +19,17 @@ import { contactData, siteConfig } from "@/data/portfolio";
 export default function HomePage() {
   return (
     <div className="relative min-h-screen">
+      {/* Skip to content link for keyboard accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only fixed top-3 left-3 z-[70] rounded-lg bg-[var(--blue)] px-4 py-2 text-xs font-semibold text-white focus:not-sr-only"
+      >
+        Skip to content
+      </a>
+
+      {/* Top reading progress bar */}
+      <ScrollProgress />
+
       {/* Subtle 56px grid background */}
       <div
         aria-hidden="true"
@@ -30,7 +43,7 @@ export default function HomePage() {
       <Sidebar />
 
       {/* Main content */}
-      <main className="relative z-10 min-[861px]:ml-[240px]">
+      <main id="main-content" className="relative z-10 min-[861px]:ml-[240px]">
         <div className="px-[clamp(24px,6vw,90px)]">
           <Hero />
           <About />
@@ -134,6 +147,9 @@ export default function HomePage() {
 
       {/* Lazy floating FAQ chatbot */}
       <ChatBotLoader />
+
+      {/* Ctrl+K Command Palette */}
+      <CommandPalette />
     </div>
   );
 }

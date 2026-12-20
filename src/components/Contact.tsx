@@ -1,8 +1,22 @@
+"use client";
+
+import { useState } from "react";
 import { contactData } from "@/data/portfolio";
 import { Reveal } from "@/components/Reveal";
 
-/** Centered gradient contact card with email, LinkedIn, and optional GitHub/Resume links. */
+/** Centered gradient contact card with email, copy button, and social links. */
 export function Contact() {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactData.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
   return (
     <section id="contact" className="py-20 sm:py-28">
       <div className="mx-auto max-w-[1100px]">
@@ -47,6 +61,15 @@ export function Contact() {
                 </svg>
                 <span>{contactData.email}</span>
               </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface2)] px-4 py-3.5 text-sm font-semibold text-[var(--text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--blue)] hover:text-[var(--blue2)]"
+              >
+                <span>{copiedEmail ? "Copied!" : "Copy email"}</span>
+              </button>
 
               <a
                 href={contactData.linkedin}

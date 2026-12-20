@@ -25,6 +25,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local agent skills (not part of production code)
+.agents/
+.agent/
+.shared/
+.claude/
+.cursor/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
