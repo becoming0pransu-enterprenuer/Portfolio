@@ -72,7 +72,7 @@ export default async function OpenGraphImage() {
               color: "#60a5fa",
             }}
           >
-            pransu-mishra.vercel.app
+            pransu-mishra-portfolio.vercel.app
           </div>
         </div>
 
