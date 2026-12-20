@@ -26,7 +26,7 @@ interface ChatMessage {
   actions?: BotAction[];
 }
 
-const TOUCH_TAG_STORAGE_KEY = "chandragupta_touch_tag_shown";
+const TOUCH_TAG_STORAGE_KEY = "chitragupta_touch_tag_shown";
 
 function matchFaqByKeywords(input: string): BotFaqItem | null {
   const normalized = input.toLowerCase().trim();
@@ -244,7 +244,7 @@ export function ChatBot() {
           onPointerLeave={() => setIsHovered(false)}
           onFocus={() => setIsHovered(true)}
           onBlur={() => setIsHovered(false)}
-          aria-label="Open chat with Chandragupta"
+          aria-label="Open chat with Chitragupta"
           className="fixed right-4 z-50 flex cursor-pointer items-end justify-center rounded-2xl p-1 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-[var(--blue2)]"
           style={{ bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }}
         >
@@ -257,7 +257,7 @@ export function ChatBot() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Chandragupta — Pransu's portfolio assistant"
+          aria-label="Chitragupta — Pransu's portfolio assistant"
           className="animate-chat-in fixed inset-x-0 bottom-0 z-50 flex h-[80dvh] w-full flex-col overflow-hidden rounded-t-[20px] border border-[var(--line)] bg-[var(--surface)]/95 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:h-[520px] sm:max-h-[520px] sm:w-[360px] sm:rounded-[20px]"
           style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
         >
@@ -268,7 +268,7 @@ export function ChatBot() {
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-heading text-sm font-bold text-[var(--text)]">
-                    Chandragupta
+                    Chitragupta
                   </h2>
                   <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-400">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -373,7 +373,7 @@ export function ChatBot() {
               <div className="animate-chat-in flex items-end gap-2">
                 <ChandraguptaHeadAvatar />
                 <div
-                  aria-label="Chandragupta is typing"
+                  aria-label="Chitragupta is typing"
                   className="flex items-center gap-1 rounded-2xl rounded-bl-sm border border-[var(--line)] bg-[var(--surface2)] px-4 py-3"
                 >
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--blue2)] [animation-delay:-0.2s]" />
@@ -417,8 +417,8 @@ export function ChatBot() {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Ask Chandragupta about Pransu..."
-              aria-label="Ask Chandragupta a question about Pransu"
+              placeholder="Ask Chitragupta about Pransu..."
+              aria-label="Ask Chitragupta a question about Pransu"
               className="min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--surface2)] px-3.5 py-2 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--blue)] focus:outline-none"
             />
             <button

@@ -14,7 +14,7 @@ export interface BotFaqItem {
 }
 
 export const botGreeting =
-  "Hi, I am Chandragupta. How can I help you?";
+  "Hi, I am Chitragupta. How can I help you?";
 
 export const botFallback: { answer: string; actions: BotAction[] } = {
   answer:
