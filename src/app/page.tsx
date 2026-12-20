@@ -1,5 +1,6 @@
 import { About } from "@/components/About";
 import { Certifications } from "@/components/Certifications";
+import { ChatBotLoader } from "@/components/ChatBotLoader";
 import { Contact } from "@/components/Contact";
 import { CursorGlow } from "@/components/CursorGlow";
 import { Education } from "@/components/Education";
@@ -80,6 +81,9 @@ export default function HomePage() {
           </div>
         </footer>
       </main>
+
+      {/* Lazy floating FAQ chatbot */}
+      <ChatBotLoader />
     </div>
   );
 }

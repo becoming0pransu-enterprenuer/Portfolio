@@ -1,0 +1,220 @@
+import { contactData, educationData } from "@/data/portfolio";
+
+export interface BotAction {
+  label: string;
+  href: string;
+}
+
+export interface BotFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  keywords: string[];
+  actions?: BotAction[];
+}
+
+export const botGreeting =
+  "Hi! I'm Pransu's portfolio assistant. Ask me about his projects, skills or how to reach him.";
+
+export const botFallback: { answer: string; actions: BotAction[] } = {
+  answer:
+    "I don't have an answer for that yet. You can ask Pransu directly by email or on LinkedIn.",
+  actions: [
+    { label: "Email him", href: `mailto:${contactData.email}` },
+    { label: "LinkedIn", href: contactData.linkedin },
+  ],
+};
+
+const educationSummary = educationData.items
+  .map((item) =>
+    item.period
+      ? `${item.degree} at ${item.institution} (${item.period})`
+      : `${item.degree} at ${item.institution}`
+  )
+  .join("; ");
+
+const contactActions: BotAction[] = [
+  { label: "Email", href: `mailto:${contactData.email}` },
+  { label: "LinkedIn", href: contactData.linkedin },
+  ...(contactData.instagram
+    ? [{ label: "Instagram", href: contactData.instagram }]
+    : []),
+  ...(contactData.github ? [{ label: "GitHub", href: contactData.github }] : []),
+];
+
+const resumeActions: BotAction[] = contactData.resumeUrl
+  ? [{ label: "View Resume", href: contactData.resumeUrl }]
+  : [{ label: "Email him", href: `mailto:${contactData.email}` }];
+
+export const botFaqItems: BotFaqItem[] = [
+  {
+    id: "about",
+    question: "Who is Pransu?",
+    answer:
+      "Pransu Mishra is a software developer, IoT innovator, entrepreneur and student leader from Mumbai. He builds technology products that mix software, hardware and design, including the KAVYNX Smart Helmet.",
+    keywords: ["who", "pransu", "about", "introduce", "yourself", "background"],
+  },
+  {
+    id: "kavynx",
+    question: "What is KAVYNX?",
+    answer:
+      "KAVYNX is an AI + IoT smart safety helmet created by Pransu. It offers accident detection, SOS and emergency response, BLE communication and rider monitoring, built around an ESP32 microcontroller.",
+    keywords: [
+      "kavynx",
+      "helmet",
+      "smart",
+      "accident",
+      "sos",
+      "iot",
+      "safety",
+      "esp32",
+    ],
+    actions: [{ label: "See projects", href: "#projects" }],
+  },
+  {
+    id: "projects",
+    question: "What projects has he built?",
+    answer:
+      "Featured work: KAVYNX Smart Helmet, Campus Connect (a platform for students, clubs and announcements), MoveON (an Indian ride-hailing startup), Magazine Design (college magazines, reports and event branding) and Cyber Drishti (a cyber awareness initiative).",
+    keywords: [
+      "project",
+      "projects",
+      "work",
+      "built",
+      "portfolio",
+      "made",
+      "campus",
+      "magazine",
+      "cyber",
+    ],
+    actions: [{ label: "View projects", href: "#projects" }],
+  },
+  {
+    id: "skills",
+    question: "What are his skills?",
+    answer:
+      "Frontend: JavaScript, React, Next.js, Tailwind CSS. Languages: Python, C/C++. Hardware and backend: ESP32, Firebase. Design: Figma and UI/UX.",
+    keywords: [
+      "skill",
+      "skills",
+      "tech",
+      "stack",
+      "technologies",
+      "language",
+      "languages",
+      "react",
+      "python",
+      "tools",
+    ],
+    actions: [{ label: "See skills", href: "#skills" }],
+  },
+  {
+    id: "moveon",
+    question: "What is MoveON?",
+    answer:
+      "MoveON is an Indian ride-hailing startup that Pransu is building, with its own brand identity and product vision.",
+    keywords: [
+      "moveon",
+      "startup",
+      "ride",
+      "ridehailing",
+      "taxi",
+      "cab",
+      "founder",
+      "entrepreneur",
+    ],
+  },
+  {
+    id: "leadership",
+    question: "Which communities has he worked with?",
+    answer:
+      "Pransu has worked with UTKARSHA, Cyber Drishti, NSS and the Entrepreneurship Cell, along with other student initiatives.",
+    keywords: [
+      "leadership",
+      "leader",
+      "community",
+      "communities",
+      "nss",
+      "utkarsha",
+      "cell",
+      "ecell",
+      "volunteer",
+      "student",
+    ],
+    actions: [{ label: "See leadership", href: "#leadership" }],
+  },
+  {
+    id: "hire",
+    question: "Is he open to work or collaboration?",
+    answer:
+      "Yes. Pransu is open to internships, collaborations and startup opportunities. The best way to reach him is by email or LinkedIn.",
+    keywords: [
+      "hire",
+      "hiring",
+      "job",
+      "internship",
+      "intern",
+      "work",
+      "collaborate",
+      "collaboration",
+      "opportunity",
+      "freelance",
+      "available",
+    ],
+    actions: [
+      { label: "Email him", href: `mailto:${contactData.email}` },
+      { label: "LinkedIn", href: contactData.linkedin },
+    ],
+  },
+  {
+    id: "contact",
+    question: "How can I contact him?",
+    answer: `You can email ${contactData.email}, message him on LinkedIn, or reach out on Instagram (@whyalways.pransu).`,
+    keywords: [
+      "contact",
+      "email",
+      "mail",
+      "reach",
+      "connect",
+      "linkedin",
+      "instagram",
+      "insta",
+      "message",
+      "dm",
+    ],
+    actions: contactActions,
+  },
+  {
+    id: "location",
+    question: "Where is he based?",
+    answer: "Pransu is from Mumbai, Maharashtra, India.",
+    keywords: ["where", "location", "based", "city", "mumbai", "india", "live"],
+  },
+  {
+    id: "resume",
+    question: "Can I see his resume?",
+    answer:
+      "If a resume link is available it appears below. Otherwise please email Pransu and he will share it.",
+    keywords: ["resume", "cv", "download", "curriculum"],
+    actions: resumeActions,
+  },
+  ...(educationData.items.length > 0
+    ? [
+        {
+          id: "education",
+          question: "What is his education?",
+          answer: `Pransu's academic background: ${educationSummary}.`,
+          keywords: [
+            "education",
+            "college",
+            "degree",
+            "study",
+            "studying",
+            "university",
+            "school",
+          ],
+          actions: [{ label: "See education", href: "#education" }],
+        } satisfies BotFaqItem,
+      ]
+    : []),
+];
