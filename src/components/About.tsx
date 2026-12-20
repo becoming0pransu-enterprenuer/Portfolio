@@ -38,6 +38,30 @@ function AboutIcon({ type }: { type: AboutCard["icon"] }) {
       </svg>
     );
   }
+  if (type === "users") {
+    return (
+      <svg
+        className="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+        />
+        <circle cx="9" cy="7" r="4" />
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+        />
+      </svg>
+    );
+  }
   return (
     <svg
       className="h-5 w-5"
@@ -50,13 +74,7 @@ function AboutIcon({ type }: { type: AboutCard["icon"] }) {
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
-      />
-      <circle cx="9" cy="7" r="4" />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+        d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"
       />
     </svg>
   );
@@ -75,7 +93,7 @@ export function About() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {aboutData.cards.map((card, index) => (
             <Reveal key={card.title} delay={index * 90}>
               <SpotlightCard className="h-full">

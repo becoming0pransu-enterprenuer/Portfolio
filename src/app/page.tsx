@@ -8,6 +8,7 @@ import { Education } from "@/components/Education";
 import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
+import { Research } from "@/components/Research";
 import { Sidebar } from "@/components/Sidebar";
 import { Skills } from "@/components/Skills";
 import { Timeline } from "@/components/Timeline";
@@ -37,6 +38,7 @@ export default function HomePage() {
           <Education />
           <Timeline />
           <Projects />
+          <Research />
           <Skills />
           <Certifications />
           <Contact />

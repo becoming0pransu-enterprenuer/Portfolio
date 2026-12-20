@@ -11,7 +11,7 @@ export interface StatItem {
 export interface AboutCard {
   title: string;
   description: string;
-  icon: "code" | "cpu" | "users";
+  icon: "code" | "cpu" | "users" | "book";
 }
 
 export interface ExperienceItem {
@@ -47,6 +47,29 @@ export interface ProjectItem {
   demo?: string;
 }
 
+export interface PublicationItem {
+  title: string;
+  authors: string[];
+  venue: string;
+  issn: string;
+  volume: string;
+  issue: string;
+  pages: string;
+  publishedDate: string;
+  publishedDisplay: string;
+  doi: string;
+  doiUrl: string;
+  recordUrl: string;
+  pdfUrl: string;
+  affiliation: string;
+  type: string;
+  access: string;
+  description: string;
+  keywords: string[];
+  orcid?: string;
+  googleScholar?: string;
+}
+
 export interface SkillGroup {
   category: string;
   items: string[];
@@ -55,19 +78,27 @@ export interface SkillGroup {
 export interface CertificationItem {
   title: string;
   issuer: string;
+  type: string;
+  description: string;
+  skills: string[];
+  credentialUrl: string;
+  icon: "award" | "badge";
 }
 
 export const siteConfig = {
   brand: "PRANSU",
-  title: "Pransu Mishra | Software Developer, IoT Innovator & Entrepreneur",
+  title: "Pransu Mishra | Software Developer, Researcher & IoT Innovator",
   description:
-    "Pransu Mishra — B.Sc. Computer Science student and Student Intern at B. K. Birla Night College, Kalyan (Mumbai). Building KAVYNX Smart Helmet, web apps, and IoT solutions.",
+    "Pransu Mishra — Software Developer, Researcher, IoT Innovator, and Student Intern at B. K. Birla Night College, Kalyan (Mumbai). Building KAVYNX Smart Helmet and ethical AI research.",
   keywords: [
     "Pransu Mishra",
+    "Pransu Bharat Mishra",
     "Pransu Mishra portfolio",
     "Pransu Mishra developer",
+    "Pransu Mishra researcher",
     "Pransu Mishra Mumbai",
     "KAVYNX Smart Helmet",
+    "Ethical AI Indian Knowledge Systems",
     "B. K. Birla Night College Kalyan",
     "Software Developer Mumbai",
     "IoT Innovator",
@@ -84,6 +115,7 @@ export const navItems: NavItem[] = [
   { id: "education", label: "Education" },
   { id: "leadership", label: "Leadership" },
   { id: "projects", label: "Projects" },
+  { id: "research", label: "Research" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
@@ -94,18 +126,20 @@ export const heroData = {
   firstName: "Pransu",
   lastName: "Mishra",
   roles: [
-    "Student Intern at B. K. Birla Night College",
     "Software Developer",
     "IoT Innovator",
+    "Researcher",
     "Entrepreneur",
+    "Student Leader",
   ],
-  lead: "Pransu Mishra is a Computer Science student and Student Intern from Mumbai, Maharashtra, India. Building KAVYNX Smart Helmet, Campus Connect, and impactful products across software, hardware, and design.",
+  lead: "Pransu Mishra is a Software Developer, Researcher, and IoT Innovator from Mumbai, Maharashtra, India. Building KAVYNX Smart Helmet, Campus Connect, and ethical AI research.",
   primaryCta: { label: "Explore My Work", href: "#projects" },
   secondaryCta: { label: "Let's Talk", href: "#contact" },
   stats: [
     { value: "5", label: "Projects" },
     { value: "3", label: "Experience Roles" },
     { value: "4", label: "Communities Led" },
+    { value: "1", label: "Research Paper" },
   ] satisfies StatItem[],
   avatar: {
     initials: "PM",
@@ -120,7 +154,7 @@ export const aboutData = {
   tag: "About",
   heading: "Code, circuits and community.",
   summary:
-    "Based in Mumbai, Maharashtra, India, I'm pursuing a B.Sc. in Computer Science at B. K. Birla Night College, Kalyan (University of Mumbai). I work across full-stack web development, IoT hardware, data analytics, and student entrepreneurship.",
+    "Based in Mumbai, Maharashtra, India, I'm pursuing a B.Sc. in Computer Science at B. K. Birla Night College, Kalyan (University of Mumbai). I work across full-stack web development, IoT hardware, ethical AI research, data analytics, and student entrepreneurship.",
   cards: [
     {
       title: "Developer",
@@ -139,6 +173,12 @@ export const aboutData = {
       description:
         "Entrepreneurship Cell Co-ordinator and active contributor across UTKARSHA, Cyber Drishti, and NSS.",
       icon: "users",
+    },
+    {
+      title: "Researcher",
+      description:
+        "Published author of a research paper on ethical AI and Indian Knowledge Systems.",
+      icon: "book",
     },
   ] satisfies AboutCard[],
 };
@@ -295,6 +335,43 @@ export const projectsData = {
   ] satisfies ProjectItem[],
 };
 
+export const publications: PublicationItem[] = [
+  {
+    title:
+      "Ethical Artificial Intelligence Through Indian Knowledge Systems: A Conceptual Study",
+    authors: ["Pransu Bharat Mishra", "Aditya Vijayshankar Mishra"],
+    venue: "Journal of Research and Development",
+    issn: "2230-9578",
+    volume: "18",
+    issue: "4(VII)",
+    pages: "174-181",
+    publishedDate: "2026-04-30",
+    publishedDisplay: "Published 30 April 2026",
+    doi: "10.5281/zenodo.21503287",
+    doiUrl: "https://doi.org/10.5281/zenodo.21503287",
+    recordUrl: "https://zenodo.org/records/21503287",
+    pdfUrl: "https://zenodo.org/records/21503287/files/180434..pdf?download=1",
+    affiliation: "B K Birla Night College, Kalyan",
+    type: "Journal article",
+    access: "Open access",
+    description:
+      "A conceptual study of how Indian Knowledge Systems can strengthen AI ethics. It maps concepts such as Dharma (duty), Ahimsa (non-violence), Satya (truthfulness), Karma (accountability) and Lokasangraha (collective welfare) to modern AI challenges like algorithmic bias, transparency, accountability and inclusive deployment. The work combines analysis of classical texts and Indian AI policy, including NITI Aayog's Responsible AI principles, with a survey of 216 respondents.",
+    keywords: [
+      "Ethical AI",
+      "Indian Knowledge Systems",
+      "Responsible AI",
+      "AI Governance",
+    ],
+    orcid: "",
+    googleScholar: "",
+  },
+];
+
+export const researchData = {
+  tag: "Research",
+  heading: "Published research",
+};
+
 export const skillsData = {
   tag: "Skills",
   heading: "Tools & technologies.",
@@ -306,6 +383,14 @@ export const skillsData = {
     {
       category: "Languages",
       items: ["Python", "C/C++", "JavaScript"],
+    },
+    {
+      category: "Data & Analytics",
+      items: ["Data Analysis", "Tableau", "Excel"],
+    },
+    {
+      category: "AI",
+      items: ["Generative AI"],
     },
     {
       category: "Data & AI",
@@ -322,19 +407,35 @@ export const skillsData = {
   ] satisfies SkillGroup[],
 };
 
+export const certifications: CertificationItem[] = [
+  {
+    title: "Claude 101",
+    issuer: "Anthropic (Claude Academy)",
+    type: "Course completion",
+    description:
+      "Foundational course on working with Claude, Anthropic's AI assistant. Covers how to write clear prompts, use AI for writing, research and analysis, and get reliable results from generative AI tools in everyday study and work.",
+    skills: ["Generative AI", "Prompt Writing", "AI Tools"],
+    credentialUrl:
+      "https://academy.claude.com/verify/e9905572511aa695da1ac7702698f2be",
+    icon: "award",
+  },
+  {
+    title: "Data Analytics Job Simulation",
+    issuer: "Deloitte Australia (via Forage)",
+    type: "Virtual job simulation",
+    description:
+      "Completed a virtual job simulation based on the work of Deloitte Australia's analytics team. Worked through practical tasks on analysing data, building a dashboard to present insights, and using Excel to classify data and draw clear conclusions for a client-style scenario.",
+    skills: ["Data Analysis", "Tableau", "Excel", "Data Visualization"],
+    credentialUrl:
+      "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6b276d6360c081e7818e140b_1797763842636_completion_certificate.pdf",
+    icon: "badge",
+  },
+];
+
 export const certificationsData = {
   tag: "Certifications",
-  heading: "Courses & simulations.",
-  items: [
-    {
-      title: "Claude 101",
-      issuer: "Claude Academy",
-    },
-    {
-      title: "Data Analytics Job Simulation",
-      issuer: "Deloitte Australia",
-    },
-  ] satisfies CertificationItem[],
+  heading: "Learning and credentials",
+  items: certifications,
 };
 
 export const contactData = {

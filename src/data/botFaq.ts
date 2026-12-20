@@ -1,4 +1,4 @@
-import { contactData, educationData } from "@/data/portfolio";
+import { contactData, educationData, publications } from "@/data/portfolio";
 
 export interface BotAction {
   label: string;
@@ -53,7 +53,7 @@ export const botFaqItems: BotFaqItem[] = [
     id: "about",
     question: "Who is Pransu?",
     answer:
-      "Pransu Mishra is a software developer, IoT innovator, entrepreneur and student leader from Mumbai. He builds technology products that mix software, hardware and design, including the KAVYNX Smart Helmet.",
+      "Pransu Mishra is a software developer, researcher, IoT innovator, entrepreneur and student leader from Mumbai. He builds technology products that mix software, hardware and design, including the KAVYNX Smart Helmet.",
     keywords: ["who", "pransu", "about", "introduce", "yourself", "background"],
   },
   {
@@ -95,7 +95,7 @@ export const botFaqItems: BotFaqItem[] = [
     id: "skills",
     question: "What are his skills?",
     answer:
-      "Frontend: JavaScript, React, Next.js, Tailwind CSS. Languages: Python, C/C++. Hardware and backend: ESP32, Firebase. Design: Figma and UI/UX.",
+      "Frontend: JavaScript, React, Next.js, Tailwind CSS. Languages: Python, C/C++. Data & Analytics: Data Analysis, Tableau, Excel, Generative AI. Hardware and backend: ESP32, Firebase. Design: Figma and UI/UX.",
     keywords: [
       "skill",
       "skills",
@@ -107,6 +107,8 @@ export const botFaqItems: BotFaqItem[] = [
       "react",
       "python",
       "tools",
+      "tableau",
+      "excel",
     ],
     actions: [{ label: "See skills", href: "#skills" }],
   },
@@ -203,6 +205,56 @@ export const botFaqItems: BotFaqItem[] = [
     keywords: ["resume", "cv", "download", "curriculum"],
     actions: resumeActions,
   },
+  {
+    id: "certifications",
+    question: "What certifications does he have?",
+    answer:
+      "Pransu has completed Claude 101 from Anthropic's Claude Academy and the Deloitte Australia Data Analytics Job Simulation (via Forage).",
+    keywords: [
+      "certification",
+      "certifications",
+      "certificate",
+      "course",
+      "courses",
+      "deloitte",
+      "claude",
+      "forage",
+      "simulation",
+      "analytics",
+      "learning",
+    ],
+    actions: [{ label: "See certifications", href: "#certifications" }],
+  },
+  ...(publications.length > 0
+    ? [
+        {
+          id: "research",
+          question: "Has he published any research?",
+          answer:
+            "Yes. Pransu co-authored a paper, 'Ethical Artificial Intelligence Through Indian Knowledge Systems: A Conceptual Study', published on 30 April 2026 in the Journal of Research and Development (Vol. 18, Issue 4). It explores how concepts like Dharma, Ahimsa, Satya, Karma and Lokasangraha can guide ethical AI.",
+          keywords: [
+            "research",
+            "researcher",
+            "paper",
+            "publication",
+            "published",
+            "journal",
+            "ethical",
+            "ethics",
+            "iks",
+            "indian",
+            "knowledge",
+            "doi",
+            "zenodo",
+            "author",
+          ],
+          actions: [
+            { label: "Read the paper", href: publications[0].pdfUrl },
+            { label: "See research", href: "#research" },
+          ],
+        } satisfies BotFaqItem,
+      ]
+    : []),
   ...(educationData.items.length > 0
     ? [
         {

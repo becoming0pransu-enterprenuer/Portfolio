@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-import { contactData, siteConfig } from "@/data/portfolio";
+import {
+  certifications,
+  contactData,
+  publications,
+  siteConfig,
+} from "@/data/portfolio";
 import "./globals.css";
 
 const inter = Inter({
@@ -67,6 +72,8 @@ const sameAsProfiles = [
   contactData.github,
 ].filter(Boolean);
 
+const primaryPublication = publications[0];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -77,8 +84,24 @@ const jsonLd = {
       url: siteConfig.url,
       image: `${siteConfig.url}/pransu.jpg`,
       email: contactData.email,
-      jobTitle: "Student Intern & Software Developer",
+      jobTitle: "Software Developer, Researcher & IoT Innovator",
       description: siteConfig.description,
+      knowsAbout: [
+        "Ethical AI",
+        "Indian Knowledge Systems",
+        "IoT",
+        "Full-stack development",
+      ],
+      hasCredential: certifications.map((cert) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: cert.title,
+        credentialCategory: "certificate",
+        url: cert.credentialUrl,
+        recognizedBy: {
+          "@type": "Organization",
+          name: cert.issuer,
+        },
+      })),
       address: {
         "@type": "PostalAddress",
         addressLocality: "Mumbai",
@@ -96,6 +119,40 @@ const jsonLd = {
         "@id": `${siteConfig.url}/#person`,
       },
     },
+    ...(primaryPublication
+      ? [
+          {
+            "@type": "ScholarlyArticle",
+            name: primaryPublication.title,
+            author: [
+              { "@id": `${siteConfig.url}/#person` },
+              {
+                "@type": "Person",
+                name: primaryPublication.authors[1] ?? "Aditya Vijayshankar Mishra",
+              },
+            ],
+            datePublished: primaryPublication.publishedDate,
+            inLanguage: "en",
+            url: primaryPublication.doiUrl,
+            identifier: {
+              "@type": "PropertyValue",
+              propertyID: "DOI",
+              value: primaryPublication.doi,
+            },
+            isPartOf: {
+              "@type": "Periodical",
+              name: primaryPublication.venue,
+              issn: primaryPublication.issn,
+              volumeNumber: primaryPublication.volume,
+              issueNumber: primaryPublication.issue,
+            },
+            pagination: primaryPublication.pages,
+            keywords: primaryPublication.keywords.join(", "),
+            isAccessibleForFree: true,
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
+        ]
+      : []),
   ],
 };
 

@@ -108,7 +108,7 @@ export function Hero() {
           </div>
 
           {/* Stats Row */}
-          <div className="mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-[var(--line)] pt-7">
+          <div className="mt-12 grid max-w-lg grid-cols-2 gap-5 border-t border-[var(--line)] pt-7 sm:grid-cols-4">
             {heroData.stats.map((stat) => (
               <div key={stat.label}>
                 <div className="font-heading text-xl font-bold text-[var(--text)] sm:text-2xl">
