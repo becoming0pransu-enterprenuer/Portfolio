@@ -138,16 +138,24 @@ export function Hero() {
             />
 
             {/* Inner circular avatar */}
-            <div className="relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border border-[var(--line)] bg-gradient-to-br from-[var(--surface2)] to-[var(--bg)] shadow-[0_0_40px_rgba(59,130,246,0.2)] sm:h-54 sm:w-54">
+            <div className="relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border-2 border-[#3b82f6]/60 bg-gradient-to-br from-[var(--surface2)] to-[var(--bg)] shadow-[0_0_40px_rgba(59,130,246,0.28)] sm:h-54 sm:w-54">
               {heroData.avatar.src ? (
-                <Image
-                  src={heroData.avatar.src}
-                  alt={heroData.avatar.alt}
-                  fill
-                  sizes="(max-width: 640px) 176px, 216px"
-                  className="object-cover"
-                  priority
-                />
+                <>
+                  <Image
+                    src={heroData.avatar.src}
+                    alt={heroData.avatar.alt}
+                    width={heroData.avatar.width}
+                    height={heroData.avatar.height}
+                    sizes="(max-width: 640px) 176px, 216px"
+                    className="h-full w-full object-cover object-[50%_30%]"
+                    priority
+                  />
+                  {/* Light dark-blue bottom gradient so background blends into dark theme */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090d]/70 via-[#0d1b36]/15 to-transparent"
+                  />
+                </>
               ) : (
                 <span className="font-heading text-4xl font-bold tracking-wider text-[var(--blue2)] sm:text-5xl">
                   {heroData.avatar.initials}

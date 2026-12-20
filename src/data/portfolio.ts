@@ -39,10 +39,19 @@ export interface SkillGroup {
 
 export const siteConfig = {
   brand: "PRANSU",
-  title: "Pransu Mishra | Software Developer & IoT Innovator",
+  title: "Pransu Mishra | Software Developer, IoT Innovator & Entrepreneur",
   description:
-    "Portfolio of Pransu Mishra — Software Developer, IoT Innovator, Entrepreneur, and Student Leader from Mumbai building KAVYNX and impactful technology products.",
-  url: "https://pransumishra.dev",
+    "Pransu Mishra is a full-stack Software Developer and IoT Innovator from Mumbai, India, building KAVYNX Smart Helmet and impactful web & hardware tech.",
+  keywords: [
+    "Pransu Mishra",
+    "Pransu Mishra portfolio",
+    "Pransu Mishra developer",
+    "KAVYNX Smart Helmet",
+    "Software Developer Mumbai",
+    "IoT Innovator",
+    "Full Stack Developer",
+  ],
+  url: "https://pransu-mishra.vercel.app",
   statusText: "Open to opportunities",
   footerText: "© Pransu Mishra",
 };
@@ -66,7 +75,7 @@ export const heroData = {
     "Entrepreneur",
     "Student Leader",
   ],
-  lead: "From Mumbai. Building KAVYNX and impactful technology products at the meeting point of software, hardware and design.",
+  lead: "Pransu Mishra is a developer and innovator from Mumbai. Building KAVYNX and impactful technology products at the meeting point of software, hardware and design.",
   primaryCta: { label: "Explore My Work", href: "#projects" },
   secondaryCta: { label: "Let's Talk", href: "#contact" },
   stats: [
@@ -76,9 +85,10 @@ export const heroData = {
   ] satisfies StatItem[],
   avatar: {
     initials: "PM",
-    /** Set `src` to "/avatar.jpg" (placed in /public) when ready to use a real photo with next/image */
-    src: "" as string,
-    alt: "Pransu Mishra portrait",
+    src: "/pransu.jpg",
+    alt: "Pransu Mishra, software developer and IoT innovator",
+    width: 1106,
+    height: 1420,
   },
 };
 
@@ -226,7 +236,8 @@ export const skillsData = {
 export const contactData = {
   tag: "Contact",
   heading: "Let's build something great",
-  subtext: "Open for internships, collaborations and startup opportunities.",
+  subtext:
+    "Reach out to Pransu Mishra — open for internships, collaborations and startup opportunities.",
   email: "hello@pransumishra.dev",
   linkedin: "https://linkedin.com/in/pransu-mishra-b663873b7",
   /** Add your GitHub profile URL or Resume PDF URL below to automatically render those buttons */

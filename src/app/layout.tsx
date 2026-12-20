@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-import { siteConfig } from "@/data/portfolio";
+import { contactData, siteConfig } from "@/data/portfolio";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,6 +17,8 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -25,16 +27,22 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : siteConfig.url
-  ),
+  metadataBase: new URL(siteConfig.url),
   title: siteConfig.title,
   description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: "Pransu Mishra Portfolio",
     type: "website",
   },
   twitter: {
@@ -42,6 +50,48 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
   },
+  ...(googleVerification
+    ? {
+        verification: {
+          google: googleVerification,
+        },
+      }
+    : {}),
+};
+
+const sameAsProfiles = [contactData.linkedin, contactData.github].filter(
+  Boolean
+);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#person`,
+      name: "Pransu Mishra",
+      url: siteConfig.url,
+      image: `${siteConfig.url}/pransu.jpg`,
+      jobTitle: "Software Developer",
+      description: siteConfig.description,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Mumbai",
+        addressRegion: "Maharashtra",
+        addressCountry: "India",
+      },
+      sameAs: sameAsProfiles,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      name: "Pransu Mishra Portfolio",
+      url: siteConfig.url,
+      publisher: {
+        "@id": `${siteConfig.url}/#person`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -55,6 +105,10 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} dark`}
     >
       <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--blue)]/30 selection:text-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
       </body>
     </html>

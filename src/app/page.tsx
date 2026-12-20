@@ -35,7 +35,16 @@ export default function HomePage() {
         </div>
 
         <footer className="border-t border-[var(--line)] px-[clamp(24px,6vw,90px)] py-8 text-center text-sm text-[var(--muted)]">
-          {siteConfig.footerText}
+          <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <span>{siteConfig.footerText}</span>
+            <span aria-hidden="true">•</span>
+            <a
+              href={siteConfig.url}
+              className="text-[var(--blue2)] transition-colors hover:underline"
+            >
+              {siteConfig.url.replace(/^https?:\/\//, "")}
+            </a>
+          </div>
         </footer>
       </main>
     </div>
