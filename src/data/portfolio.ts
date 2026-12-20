@@ -14,6 +14,21 @@ export interface AboutCard {
   icon: "code" | "cpu" | "users";
 }
 
+export interface ExperienceItem {
+  organization: string;
+  role: string;
+  period: string;
+  location?: string;
+  bullets: string[];
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  period?: string;
+  location?: string;
+}
+
 export interface TimelineItem {
   organization: string;
   role: string;
@@ -37,19 +52,25 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+}
+
 export const siteConfig = {
   brand: "PRANSU",
   title: "Pransu Mishra | Software Developer, IoT Innovator & Entrepreneur",
   description:
-    "Pransu Mishra is a full-stack Software Developer and IoT Innovator from Mumbai, India, building KAVYNX Smart Helmet and impactful web & hardware tech.",
+    "Pransu Mishra — B.Sc. Computer Science student and Student Intern at B. K. Birla Night College, Kalyan (Mumbai). Building KAVYNX Smart Helmet, web apps, and IoT solutions.",
   keywords: [
     "Pransu Mishra",
     "Pransu Mishra portfolio",
     "Pransu Mishra developer",
+    "Pransu Mishra Mumbai",
     "KAVYNX Smart Helmet",
+    "B. K. Birla Night College Kalyan",
     "Software Developer Mumbai",
     "IoT Innovator",
-    "Full Stack Developer",
   ],
   url: "https://pransu-mishra.vercel.app",
   statusText: "Open to opportunities",
@@ -59,9 +80,12 @@ export const siteConfig = {
 export const navItems: NavItem[] = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
   { id: "leadership", label: "Leadership" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -70,18 +94,18 @@ export const heroData = {
   firstName: "Pransu",
   lastName: "Mishra",
   roles: [
+    "Student Intern at B. K. Birla Night College",
     "Software Developer",
-    "Industry-ready IoT Innovator",
+    "IoT Innovator",
     "Entrepreneur",
-    "Student Leader",
   ],
-  lead: "Pransu Mishra is a developer and innovator from Mumbai. Building KAVYNX and impactful technology products at the meeting point of software, hardware and design.",
+  lead: "Pransu Mishra is a Computer Science student and Student Intern from Mumbai, Maharashtra, India. Building KAVYNX Smart Helmet, Campus Connect, and impactful products across software, hardware, and design.",
   primaryCta: { label: "Explore My Work", href: "#projects" },
   secondaryCta: { label: "Let's Talk", href: "#contact" },
   stats: [
     { value: "5", label: "Projects" },
+    { value: "3", label: "Experience Roles" },
     { value: "4", label: "Communities Led" },
-    { value: "IoT + AI", label: "Focus" },
   ] satisfies StatItem[],
   avatar: {
     initials: "PM",
@@ -95,6 +119,8 @@ export const heroData = {
 export const aboutData = {
   tag: "About",
   heading: "Code, circuits and community.",
+  summary:
+    "Based in Mumbai, Maharashtra, India, I'm pursuing a B.Sc. in Computer Science at B. K. Birla Night College, Kalyan (University of Mumbai). I work across full-stack web development, IoT hardware, data analytics, and student entrepreneurship.",
   cards: [
     {
       title: "Developer",
@@ -111,10 +137,69 @@ export const aboutData = {
     {
       title: "Leader",
       description:
-        "Worked with UTKARSHA, Cyber Drishti, NSS, Entrepreneurship Cell and student initiatives.",
+        "Entrepreneurship Cell Co-ordinator and active contributor across UTKARSHA, Cyber Drishti, and NSS.",
       icon: "users",
     },
   ] satisfies AboutCard[],
+};
+
+export const experienceData = {
+  tag: "Experience",
+  heading: "Work & internships.",
+  items: [
+    {
+      organization: "B. K. Birla Night College, Kalyan",
+      role: "Entrepreneurship Cell Co-ordinator",
+      period: "June 2026 – Present",
+      location: "Kalyan, Maharashtra, India",
+      bullets: [
+        "Lead and coordinate entrepreneurship initiatives focused on innovation, ideation, startup development, and student engagement.",
+        "Collaborate with faculty, student teams, and stakeholders to execute workshops, competitions, and awareness sessions.",
+        "Manage end-to-end planning, team coordination, logistics, and on-ground execution for student-driven startup activities.",
+      ],
+    },
+    {
+      organization: "Self-employed",
+      role: "Entrepreneur",
+      period: "February 2025 – Present",
+      bullets: [
+        "Building technology and startup initiatives including KAVYNX Smart Helmet and early-stage product concepts.",
+      ],
+    },
+    {
+      organization: "B. K. Birla Night College, Kalyan",
+      role: "Student Intern",
+      period: "July 2025 – February 2026",
+      location: "Kalyan, Maharashtra, India",
+      bullets: [
+        "Completed a structured 120-hour internship as part of the FY B.Sc. Computer Science curriculum, earning 4 academic credits.",
+        "Contributed across UTKARSHA E-Newsletter, College Website management, Campus Connect, and Cyber Drishti Cell.",
+        "Supported development of Campus Connect and designed templates, flyers, and digital communication materials.",
+      ],
+    },
+  ] satisfies ExperienceItem[],
+};
+
+export const educationData = {
+  tag: "Education",
+  heading: "Academic background.",
+  items: [
+    {
+      institution: "B. K. Birla Night College, Kalyan",
+      degree: "Bachelor of Science (Computer Science)",
+      period: "2026",
+      location: "Kalyan, Maharashtra, India",
+    },
+    {
+      institution: "University of Mumbai",
+      degree: "Bachelor of Science (Computer Science)",
+    },
+    {
+      institution: "Mohindar Singh Kabal Singh College of Arts & Commerce",
+      degree: "Junior / Pre-University Studies",
+      location: "Kalyan West, Maharashtra, India",
+    },
+  ] satisfies EducationItem[],
 };
 
 export const leadershipData = {
@@ -122,32 +207,32 @@ export const leadershipData = {
   heading: "Communities & initiatives.",
   items: [
     {
-      organization: "UTKARSHA",
-      role: "Student Leadership & Event Operations",
-      period: "College Fest & Cultural Tech",
+      organization: "Entrepreneurship Cell",
+      role: "Co-ordinator (B. K. Birla Night College, Kalyan)",
+      period: "June 2026 – Present",
       description:
-        "Led student teams, coordinated flagship campus events, and drove design and technical execution.",
+        "Coordinate startup workshops, competitions, and ideation programs to help students turn ideas into actionable ventures.",
+    },
+    {
+      organization: "UTKARSHA",
+      role: "E-Newsletter & Design Contributor",
+      period: "Campus Initiative",
+      description:
+        "Designed templates, flyers, and digital communication materials for institutional activities and the UTKARSHA E-Newsletter.",
     },
     {
       organization: "Cyber Drishti",
-      role: "Cyber Awareness Lead",
-      period: "Community Outreach",
+      role: "Cyber Awareness & Outreach",
+      period: "Community Initiative",
       description:
-        "Spearheaded cyber safety workshops, digital hygiene campaigns, and student community outreach.",
+        "Contributed to inter-collegiate cyber awareness and digital literacy campaigns through the Cyber Drishti Cell.",
     },
     {
       organization: "NSS",
-      role: "National Service Scheme Volunteer",
+      role: "National Service Scheme",
       period: "Social Impact",
       description:
-        "Contributed to civic drives, community welfare programs, and grassroots awareness initiatives.",
-    },
-    {
-      organization: "Entrepreneurship Cell",
-      role: "Startup & Innovation Member",
-      period: "Venture Building",
-      description:
-        "Fostered student entrepreneurship, product ideation, and early-stage startup mentoring on campus.",
+        "Worked with NSS and student-led community initiatives.",
     },
   ] satisfies TimelineItem[],
 };
@@ -171,7 +256,7 @@ export const projectsData = {
       id: "campus-connect",
       title: "Campus Connect",
       description:
-        "College platform connecting students, clubs and announcements.",
+        "Student-focused digital platform designed to improve access to academic information, clubs, and campus activities.",
       icon: "🎓",
       tech: ["Next.js", "React", "Tailwind CSS", "Firebase"],
       github: "",
@@ -189,9 +274,9 @@ export const projectsData = {
     },
     {
       id: "magazine-design",
-      title: "Magazine Design",
+      title: "Magazine & E-Newsletter Design",
       description:
-        "Designed professional college magazines, reports and event branding.",
+        "Designed college magazines, UTKARSHA E-Newsletter templates, flyers, reports, and event branding.",
       icon: "🎨",
       tech: ["Figma", "UI/UX", "Editorial", "Branding"],
       github: "",
@@ -201,7 +286,7 @@ export const projectsData = {
       id: "cyber-drishti",
       title: "Cyber Drishti",
       description:
-        "Cyber awareness initiative and community outreach.",
+        "Cyber awareness and digital literacy initiative featuring inter-collegiate activities and community outreach.",
       icon: "🛡️",
       tech: ["Security", "Community", "Outreach", "Web"],
       github: "",
@@ -223,6 +308,10 @@ export const skillsData = {
       items: ["Python", "C/C++", "JavaScript"],
     },
     {
+      category: "Data & AI",
+      items: ["Data Science", "Data Analysis", "AI for Data Scientists"],
+    },
+    {
       category: "Hardware & Backend",
       items: ["ESP32", "Firebase"],
     },
@@ -233,13 +322,29 @@ export const skillsData = {
   ] satisfies SkillGroup[],
 };
 
+export const certificationsData = {
+  tag: "Certifications",
+  heading: "Courses & simulations.",
+  items: [
+    {
+      title: "Claude 101",
+      issuer: "Claude Academy",
+    },
+    {
+      title: "Data Analytics Job Simulation",
+      issuer: "Deloitte Australia",
+    },
+  ] satisfies CertificationItem[],
+};
+
 export const contactData = {
   tag: "Contact",
   heading: "Let's build something great",
   subtext:
     "Reach out to Pransu Mishra — open for internships, collaborations and startup opportunities.",
-  email: "hello@pransumishra.dev",
-  linkedin: "https://linkedin.com/in/pransu-mishra-b663873b7",
+  email: "becoming0pransu@gmail.com",
+  linkedin: "https://www.linkedin.com/in/pransu-mishra-b663873b7",
+  instagram: "https://www.instagram.com/whyalways.pransu/",
   /** Add your GitHub profile URL or Resume PDF URL below to automatically render those buttons */
   github: "",
   resumeUrl: "",

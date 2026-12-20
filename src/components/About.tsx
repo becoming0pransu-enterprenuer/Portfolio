@@ -69,6 +69,12 @@ export function About() {
       <div className="mx-auto max-w-[1100px]">
         <SectionHeader tag={aboutData.tag} heading={aboutData.heading} />
 
+        <Reveal delay={60}>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+            {aboutData.summary}
+          </p>
+        </Reveal>
+
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {aboutData.cards.map((card, index) => (
             <Reveal key={card.title} delay={index * 90}>

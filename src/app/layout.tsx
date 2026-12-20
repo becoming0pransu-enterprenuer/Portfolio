@@ -59,9 +59,11 @@ export const metadata: Metadata = {
     : {}),
 };
 
-const sameAsProfiles = [contactData.linkedin, contactData.github].filter(
-  Boolean
-);
+const sameAsProfiles = [
+  contactData.linkedin,
+  contactData.instagram,
+  contactData.github,
+].filter(Boolean);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -72,7 +74,8 @@ const jsonLd = {
       name: "Pransu Mishra",
       url: siteConfig.url,
       image: `${siteConfig.url}/pransu.jpg`,
-      jobTitle: "Software Developer",
+      email: contactData.email,
+      jobTitle: "Student Intern & Software Developer",
       description: siteConfig.description,
       address: {
         "@type": "PostalAddress",

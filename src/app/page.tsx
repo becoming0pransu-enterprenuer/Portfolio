@@ -1,12 +1,15 @@
 import { About } from "@/components/About";
+import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
 import { CursorGlow } from "@/components/CursorGlow";
+import { Education } from "@/components/Education";
+import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
 import { Sidebar } from "@/components/Sidebar";
 import { Skills } from "@/components/Skills";
 import { Timeline } from "@/components/Timeline";
-import { siteConfig } from "@/data/portfolio";
+import { contactData, siteConfig } from "@/data/portfolio";
 
 export default function HomePage() {
   return (
@@ -28,15 +31,45 @@ export default function HomePage() {
         <div className="px-[clamp(24px,6vw,90px)]">
           <Hero />
           <About />
+          <Experience />
+          <Education />
           <Timeline />
           <Projects />
           <Skills />
+          <Certifications />
           <Contact />
         </div>
 
         <footer className="border-t border-[var(--line)] px-[clamp(24px,6vw,90px)] py-8 text-center text-sm text-[var(--muted)]">
           <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <span>{siteConfig.footerText}</span>
+            <span aria-hidden="true">•</span>
+            <a
+              href={`mailto:${contactData.email}`}
+              className="transition-colors hover:text-[var(--blue2)]"
+            >
+              {contactData.email}
+            </a>
+            <span aria-hidden="true">•</span>
+            <a
+              href={contactData.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pransu Mishra on LinkedIn"
+              className="transition-colors hover:text-[var(--blue2)]"
+            >
+              LinkedIn
+            </a>
+            <span aria-hidden="true">•</span>
+            <a
+              href={contactData.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pransu Mishra on Instagram"
+              className="transition-colors hover:text-[var(--blue2)]"
+            >
+              Instagram
+            </a>
             <span aria-hidden="true">•</span>
             <a
               href={siteConfig.url}
