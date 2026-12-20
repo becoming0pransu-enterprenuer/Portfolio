@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { CatCompanionLoader } from "@/components/CatCompanionLoader";
 import { Certifications } from "@/components/Certifications";
 import { ChatBotLoader } from "@/components/ChatBotLoader";
 import { Contact } from "@/components/Contact";
@@ -81,6 +82,9 @@ export default function HomePage() {
           </div>
         </footer>
       </main>
+
+      {/* Lazy interactive cat companion (desktop pointer devices only) */}
+      <CatCompanionLoader />
 
       {/* Lazy floating FAQ chatbot */}
       <ChatBotLoader />

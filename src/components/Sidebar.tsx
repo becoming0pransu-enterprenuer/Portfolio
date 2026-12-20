@@ -1,11 +1,37 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CAT_CONFIG } from "@/data/cat";
 import { navItems, siteConfig } from "@/data/portfolio";
 
 /** Fixed left sidebar on desktop (>860px) and fixed top scrollable bar on mobile (<=860px). */
 export function Sidebar() {
   const [activeId, setActiveId] = useState<string>(navItems[0].id);
+  const [catEnabled, setCatEnabled] = useState(true);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(CAT_CONFIG.STORAGE_KEY);
+      if (saved === "false") {
+        setCatEnabled(false);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const handleToggleCat = () => {
+    const next = !catEnabled;
+    setCatEnabled(next);
+    try {
+      localStorage.setItem(CAT_CONFIG.STORAGE_KEY, String(next));
+    } catch {
+      // Ignore storage errors
+    }
+    window.dispatchEvent(
+      new CustomEvent(CAT_CONFIG.TOGGLE_EVENT, { detail: { enabled: next } })
+    );
+  };
 
   useEffect(() => {
     const sections = navItems
@@ -90,8 +116,8 @@ export function Sidebar() {
         </nav>
       </div>
 
-      {/* Desktop Footer Status */}
-      <div className="hidden border-t border-[var(--line)] px-6 py-5 min-[861px]:block">
+      {/* Desktop Footer Status + Cat Toggle */}
+      <div className="hidden items-center justify-between border-t border-[var(--line)] px-6 py-5 min-[861px]:flex">
         <div className="flex items-center gap-2.5 text-xs font-medium text-[var(--muted)]">
           <span className="relative flex h-2.5 w-2.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -99,6 +125,31 @@ export function Sidebar() {
           </span>
           <span>{siteConfig.statusText}</span>
         </div>
+
+        <button
+          type="button"
+          onClick={handleToggleCat}
+          aria-label="Toggle cat companion"
+          aria-pressed={catEnabled}
+          title={catEnabled ? "Hide cat companion" : "Show cat companion"}
+          className={`inline-flex h-7 w-7 items-center justify-center rounded-lg border transition-colors ${
+            catEnabled
+              ? "border-[var(--blue)]/60 bg-[var(--blue)]/15 text-[var(--blue2)]"
+              : "border-[var(--line)] bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)]"
+          }`}
+        >
+          <svg
+            className="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="7" cy="8.5" r="2" />
+            <circle cx="12" cy="6.5" r="2" />
+            <circle cx="17" cy="8.5" r="2" />
+            <path d="M12 11c-3.1 0-5.5 2.4-5.5 5.2 0 1.8 1.3 3.3 3 3.3.9 0 1.7-.4 2.5-.4s1.6.4 2.5.4c1.7 0 3-1.5 3-3.3 0-2.8-2.4-5.2-5.5-5.2z" />
+          </svg>
+        </button>
       </div>
     </header>
   );
