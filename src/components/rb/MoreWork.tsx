@@ -12,7 +12,7 @@ function badgeClasses(tone: MoreWorkItem["badgeTone"]) {
     return "bg-[#02B875]/12 text-[#02B875] border-[#02B875]/25";
   }
   if (tone === "ember") {
-    return "bg-[#ff5a1f]/12 text-[#ff5a1f] border-[#ff5a1f]/30";
+    return "bg-[#3b82f6]/15 text-[#60a5fa] border-[#3b82f6]/35";
   }
   return "bg-white/5 text-ink-60 border-ink-15";
 }
@@ -53,7 +53,7 @@ export function MoreWork() {
               duration: 0.65,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="group flex w-[78vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-ink-8 bg-[var(--bg-elevated)] transition-colors duration-500 hover:border-ink-25 sm:w-[52vw] md:w-[36vw] lg:w-[28vw]"
+            className="glass-panel group flex w-[78vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl transition-all duration-500 hover:border-[#3b82f6]/40 sm:w-[52vw] md:w-[36vw] lg:w-[28vw]"
           >
             {/* Visual Top 4:3 */}
             <div

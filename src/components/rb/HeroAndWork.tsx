@@ -56,12 +56,12 @@ export function HeroAndWork() {
                 "linear-gradient(to top, #0a0a0a 0%, #0a0a0a 18%, rgba(10,10,10,0.75) 50%, transparent 100%)",
             }}
           />
-          {/* Top ambient ember glow */}
+          {/* Top ambient blue glow */}
           <div
             className="absolute -top-[20vh] left-1/2 h-[80vh] w-[80vw] -translate-x-1/2"
             style={{
               background:
-                "radial-gradient(ellipse 55% 50% at 50% 50%, rgba(255,90,31,0.09) 0%, transparent 60%)",
+                "radial-gradient(ellipse 55% 50% at 50% 50%, rgba(59,130,246,0.11) 0%, transparent 60%)",
             }}
           />
         </div>
@@ -73,7 +73,7 @@ export function HeroAndWork() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 flex flex-wrap items-center gap-3 md:gap-5"
         >
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-ink-15 bg-black/35 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-cream backdrop-blur-sm">
+          <span className="glass-pill inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-cream">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ember" />
@@ -126,7 +126,7 @@ export function HeroAndWork() {
 
                 <a
                   href={HERO.secondaryCta.href}
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-ink-15 bg-black/30 px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest text-cream backdrop-blur-sm transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-cream hover:bg-cream hover:text-black"
+                  className="glass-pill inline-flex min-h-[44px] items-center rounded-full px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest text-cream transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-cream hover:bg-cream hover:text-black"
                 >
                   {HERO.secondaryCta.label}
                 </a>

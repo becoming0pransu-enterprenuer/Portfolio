@@ -109,7 +109,7 @@ export const siteConfig = {
     "Software Developer Mumbai",
     "IoT Innovator",
   ],
-  url: "https://pransu-mishra-portfolio.vercel.app",
+  url: "https://pransu-mishra.runs-on.dev",
   statusText: "Open to opportunities",
   footerText: "© Pransu Mishra",
 };

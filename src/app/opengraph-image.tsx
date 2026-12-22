@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/data/portfolio";
 
-export const alt = "Pransu Mishra | Computer Science Student & Aspiring AI/ML Engineer";
+export const alt = siteConfig.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -38,7 +39,7 @@ export default async function OpenGraphImage() {
             style={{
               fontSize: 22,
               letterSpacing: "0.22em",
-              color: "#ff5a1f",
+              color: "#3b82f6",
               textTransform: "uppercase",
               marginBottom: 20,
             }}
@@ -62,7 +63,7 @@ export default async function OpenGraphImage() {
               lineHeight: 1.35,
             }}
           >
-            Computer Science Student · Aspiring AI/ML Engineer
+            Co-Founder of Campus Connect · Developer · Researcher
           </div>
           <div
             style={{
@@ -71,7 +72,7 @@ export default async function OpenGraphImage() {
               color: "rgba(240,237,232,0.45)",
             }}
           >
-            Kalyan, Maharashtra, India
+            Mumbai, Maharashtra, India
           </div>
         </div>
 
@@ -82,7 +83,7 @@ export default async function OpenGraphImage() {
             height: 260,
             borderRadius: "9999px",
             overflow: "hidden",
-            border: "2px solid rgba(255,90,31,0.55)",
+            border: "2px solid rgba(59,130,246,0.6)",
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

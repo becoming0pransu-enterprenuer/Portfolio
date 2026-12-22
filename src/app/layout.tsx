@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Instrument_Serif, Inter } from "next/font/google";
-import { SITE } from "@/data/site";
+import {
+  certifications,
+  contactData,
+  publications,
+  siteConfig,
+} from "@/data/portfolio";
 import "./globals.css";
 
 const inter = Inter({
@@ -35,63 +40,123 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE.siteUrl),
-  title: SITE.seoTitle,
-  description: SITE.seoDescription,
-  keywords: [
-    "Pransu Mishra",
-    "PRANSU / BUILDS",
-    "Pransu Mishra portfolio",
-    "Computer Science Student Mumbai",
-    "Aspiring AI/ML Engineer",
-    "Data Science",
-    "MoveON",
-    "Project Kavach",
-  ],
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: SITE.seoTitle,
-    description: SITE.seoDescription,
-    url: SITE.siteUrl,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: siteConfig.url,
     siteName: "PRANSU / BUILDS",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE.seoTitle,
-    description: SITE.seoDescription,
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
   ...(googleVerification
     ? { verification: { google: googleVerification } }
     : {}),
 };
 
+const sameAsProfiles = [
+  contactData.linkedin,
+  contactData.instagram,
+  contactData.x,
+  contactData.medium,
+  contactData.campusConnectUrl,
+  contactData.github,
+].filter(Boolean);
+
+const primaryPublication = publications[0];
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.ownerName,
-  alternateName: "PRANSU / BUILDS",
-  url: SITE.siteUrl,
-  image: `${SITE.siteUrl}${SITE.avatar}`,
-  email: SITE.email,
-  jobTitle: "Computer Science Student & Aspiring AI/ML Engineer",
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "B. K. Birla Night College, Kalyan",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kalyan",
-    addressRegion: "Maharashtra",
-    addressCountry: "India",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/pransu-mishra-b663873b7",
-    "https://github.com/becoming0pransu-enterprenuer",
-    "https://www.instagram.com/whyalways.pransu/",
-    "https://x.com/becoming_pransu",
-    "https://medium.com/@becoming0pransu",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#person`,
+      name: "Pransu Mishra",
+      alternateName: "PRANSU / BUILDS",
+      url: siteConfig.url,
+      image: `${siteConfig.url}/pransu.jpg`,
+      email: contactData.email,
+      jobTitle: ["Software Developer", "Researcher", "Co-Founder"],
+      worksFor: {
+        "@type": "Organization",
+        name: "Campus Connect",
+        url: contactData.campusConnectUrl,
+      },
+      description: siteConfig.description,
+      knowsAbout: [
+        "Ethical AI",
+        "Indian Knowledge Systems",
+        "IoT",
+        "Full-stack development",
+      ],
+      hasCredential: certifications.map((cert) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: cert.title,
+        credentialCategory: "certificate",
+        url: cert.credentialUrl,
+        recognizedBy: {
+          "@type": "Organization",
+          name: cert.issuer,
+        },
+      })),
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Mumbai",
+        addressRegion: "Maharashtra",
+        addressCountry: "India",
+      },
+      sameAs: sameAsProfiles,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      name: "PRANSU / BUILDS — Pransu Mishra",
+      url: siteConfig.url,
+      publisher: { "@id": `${siteConfig.url}/#person` },
+    },
+    ...(primaryPublication
+      ? [
+          {
+            "@type": "ScholarlyArticle",
+            name: primaryPublication.title,
+            author: [
+              { "@id": `${siteConfig.url}/#person` },
+              {
+                "@type": "Person",
+                name: primaryPublication.authors[1] ?? "Aditya Vijayshankar Mishra",
+              },
+            ],
+            datePublished: primaryPublication.publishedDate,
+            inLanguage: "en",
+            url: primaryPublication.doiUrl,
+            identifier: {
+              "@type": "PropertyValue",
+              propertyID: "DOI",
+              value: primaryPublication.doi,
+            },
+            isPartOf: {
+              "@type": "Periodical",
+              name: primaryPublication.venue,
+              issn: primaryPublication.issn,
+              volumeNumber: primaryPublication.volume,
+              issueNumber: primaryPublication.issue,
+            },
+            pagination: primaryPublication.pages,
+            keywords: primaryPublication.keywords.join(", "),
+            isAccessibleForFree: true,
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
+        ]
+      : []),
   ],
 };
 

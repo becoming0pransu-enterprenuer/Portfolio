@@ -97,7 +97,7 @@ export function ApproachAndTimeline() {
                   {group.items.map((item) => (
                     <div
                       key={item.title}
-                      className="rounded-lg border border-ink-8 bg-[var(--bg-surface)] p-5 transition-colors duration-300 hover:border-ink-25"
+                      className="glass-panel rounded-xl p-5 transition-all duration-300 hover:border-[#3b82f6]/40"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h4 className="text-base font-light text-cream">

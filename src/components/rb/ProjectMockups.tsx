@@ -5,7 +5,7 @@ import { Activity, Bike, Bluetooth, Database, MapPin, Shield, Terminal } from "l
 export function ProjectMockup({ type }: { type: "moveon" | "kavach" | "datascience" }) {
   if (type === "moveon") {
     return (
-      <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-ink-8 bg-[#121212] p-5 md:p-7">
+      <div className="glass-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl p-5 md:p-7">
         {/* Subtle route grid */}
         <div
           aria-hidden="true"
@@ -19,7 +19,7 @@ export function ProjectMockup({ type }: { type: "moveon" | "kavach" | "datascien
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full opacity-20 blur-3xl"
-          style={{ background: "#ff5a1f" }}
+          style={{ background: "#3b82f6" }}
         />
 
         <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-ink-40">
@@ -44,11 +44,11 @@ export function ProjectMockup({ type }: { type: "moveon" | "kavach" | "datascien
           <path
             d="M36 92 C 110 92, 140 28, 220 44 S 320 74, 384 28"
             fill="none"
-            stroke="#ff5a1f"
+            stroke="#3b82f6"
             strokeWidth="2.5"
           />
           <circle cx="36" cy="92" r="7" fill="#0a0a0a" stroke="#f0ede8" strokeWidth="2.5" />
-          <circle cx="384" cy="28" r="7" fill="#ff5a1f" />
+          <circle cx="384" cy="28" r="7" fill="#3b82f6" />
           <circle cx="220" cy="44" r="4" fill="#f0ede8" />
         </svg>
 
@@ -75,11 +75,11 @@ export function ProjectMockup({ type }: { type: "moveon" | "kavach" | "datascien
 
   if (type === "kavach") {
     return (
-      <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-ink-8 bg-[#121212] p-5 md:p-7">
+      <div className="glass-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl p-5 md:p-7">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-16 -bottom-16 h-56 w-56 rounded-full opacity-18 blur-3xl"
-          style={{ background: "#ff5a1f" }}
+          style={{ background: "#3b82f6" }}
         />
 
         <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-ink-40">
@@ -101,7 +101,7 @@ export function ProjectMockup({ type }: { type: "moveon" | "kavach" | "datascien
             <svg viewBox="0 0 180 48" className="mt-3 h-10 w-full" aria-hidden="true">
               <polyline
                 fill="none"
-                stroke="#ff5a1f"
+                stroke="#3b82f6"
                 strokeWidth="2"
                 points="0,28 24,28 36,10 48,40 60,24 84,24 96,14 108,36 122,26 150,26 162,18 180,26"
               />
@@ -139,7 +139,7 @@ export function ProjectMockup({ type }: { type: "moveon" | "kavach" | "datascien
   }
 
   return (
-    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-ink-8 bg-[#121212] p-5 md:p-7">
+    <div className="glass-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl p-5 md:p-7">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-0 h-48 w-48 rounded-full opacity-15 blur-3xl"
@@ -173,7 +173,7 @@ export function ProjectMockup({ type }: { type: "moveon" | "kavach" | "datascien
                 className="flex-1 rounded-t-sm"
                 style={{
                   height: `${h}%`,
-                  background: i === 3 ? "#ff5a1f" : "rgba(240,237,232,0.22)",
+                  background: i === 3 ? "#3b82f6" : "rgba(240,237,232,0.22)",
                 }}
               />
             ))}

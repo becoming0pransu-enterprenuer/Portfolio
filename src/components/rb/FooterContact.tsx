@@ -15,13 +15,13 @@ export function FooterContact() {
       id="contact"
       className="relative overflow-hidden border-t border-ink-8 bg-[var(--bg-base)] px-5 pt-20 pb-8 md:px-10 md:pt-28"
     >
-      {/* Bottom ambient ember glow */}
+      {/* Bottom ambient blue glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-24 left-1/2 h-[380px] w-[72vw] -translate-x-1/2"
         style={{
           background:
-            "radial-gradient(ellipse 45% 55% at 50% 50%, rgba(255,90,31,0.10) 0%, transparent 65%)",
+            "radial-gradient(ellipse 45% 55% at 50% 50%, rgba(59,130,246,0.12) 0%, transparent 65%)",
         }}
       />
 
@@ -115,14 +115,15 @@ export function FooterContact() {
           </div>
         </div>
 
-        {/* Giant Watermark */}
+        {/* Giant Watermark (decorative, not a heading) */}
         <div className="border-t border-ink-8 pt-8 mb-8 overflow-hidden">
-          <h3
+          <p
+            aria-hidden="true"
             className="select-none font-light leading-none tracking-tight text-cream/[0.08]"
             style={{ fontSize: "clamp(2.5rem, 10vw, 9rem)" }}
           >
             Pransu <span className="font-serif-italic">Mishra</span>
-          </h3>
+          </p>
         </div>
 
         {/* Bottom Legal Bar */}

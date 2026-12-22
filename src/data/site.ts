@@ -226,7 +226,7 @@ export const MORE_WORK: MoreWorkItem[] = [
     description: p.description,
     year: p.status ?? "Portfolio",
     href: p.liveUrl || p.demo || p.github || undefined,
-    glowHue: idx % 2 === 0 ? 34 : 215,
+    glowHue: idx % 2 === 0 ? 210 : 220,
   })),
   ...publications.map((pub) => ({
     id: pub.doi,
@@ -237,7 +237,7 @@ export const MORE_WORK: MoreWorkItem[] = [
     description: pub.description,
     year: pub.publishedDisplay,
     href: pub.doiUrl,
-    glowHue: 18,
+    glowHue: 217,
   })),
 ];
 
