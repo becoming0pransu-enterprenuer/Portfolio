@@ -1,9 +1,11 @@
+import { getBrandIcon } from "@/data/brandIcons";
 import { projectsData } from "@/data/portfolio";
+import { BrandChip } from "@/components/BrandChip";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightCard } from "@/components/SpotlightCard";
 
-/** Projects section with full-width featured cards and responsive grid. */
+/** Projects section with full-width featured cards, BrandChip tech tags, and live links. */
 export function Projects() {
   return (
     <section id="projects" className="py-20 sm:py-24">
@@ -12,10 +14,15 @@ export function Projects() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {projectsData.items.map((project, index) => {
-            const allChips = [
-              ...project.tech,
-              ...(project.stack ?? []),
-            ];
+            const allChips = [...project.tech, ...(project.stack ?? [])];
+            const visitLabel =
+              project.id === "moveon"
+                ? "Visit website"
+                : `Visit ${project.title}`;
+            const visitAriaLabel =
+              project.id === "moveon"
+                ? "Visit MoveON website (AquaCommute)"
+                : `Visit ${project.title} website`;
 
             return (
               <Reveal
@@ -64,6 +71,11 @@ export function Projects() {
                           <h3 className="font-heading text-xl font-bold text-[var(--text)] sm:text-2xl">
                             {project.title}
                           </h3>
+                          {project.liveName && (
+                            <p className="mt-0.5 text-xs font-medium text-[var(--blue2)]">
+                              {project.liveName}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -78,14 +90,20 @@ export function Projects() {
                       aria-label={`${project.title} technologies`}
                       className="flex flex-wrap gap-2"
                     >
-                      {allChips.map((chip) => (
-                        <li
-                          key={chip}
-                          className="rounded-lg border border-[var(--line)] bg-[var(--surface2)] px-2.5 py-1 text-xs font-medium text-[var(--blue2)]"
-                        >
-                          {chip}
-                        </li>
-                      ))}
+                      {allChips.map((chip) => {
+                        const hasBrand = Boolean(getBrandIcon(chip));
+                        return (
+                          <li key={chip}>
+                            {hasBrand ? (
+                              <BrandChip iconKey={chip} label={chip} />
+                            ) : (
+                              <span className="inline-flex min-h-[44px] sm:min-h-0 items-center rounded-[10px] border border-[var(--line)] bg-[var(--surface2)] px-3 py-1.5 text-xs font-medium text-[var(--blue2)]">
+                                {chip}
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
 
                     {(project.liveUrl || project.github || project.demo) && (
@@ -95,10 +113,10 @@ export function Projects() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Visit ${project.title} website`}
-                            className="inline-flex items-center gap-2 rounded-xl bg-[var(--blue)] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_24px_var(--glow)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--blue2)] sm:text-sm"
+                            aria-label={visitAriaLabel}
+                            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 rounded-xl bg-[var(--blue)] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_24px_var(--glow)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--blue2)] sm:text-sm"
                           >
-                            <span>Visit {project.title}</span>
+                            <span>{visitLabel}</span>
                             <svg
                               className="h-3.5 w-3.5"
                               viewBox="0 0 24 24"

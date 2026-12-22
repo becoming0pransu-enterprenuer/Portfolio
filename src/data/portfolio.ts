@@ -41,6 +41,7 @@ export interface ProjectItem {
   title: string;
   role?: string;
   status?: string;
+  liveName?: string;
   description: string;
   icon: string;
   tech: string[];
@@ -323,10 +324,15 @@ export const projectsData = {
     {
       id: "moveon",
       title: "MoveON",
+      role: "Founder",
+      status: "Live",
+      liveName: "Live as AquaCommute",
       description:
-        "Indian ride-hailing startup focused on reliable, commuter-first urban mobility and clean rider experience.",
+        "A verified corporate carpooling and daily office-commute platform for the Mumbai Metropolitan Region. Commuters on the same route share their commute with verified corporate professionals, with identity checks, boarding OTP verification and emergency access built in.",
       icon: "🚕",
-      tech: ["React", "Next.js", "UI/UX", "Maps"],
+      tech: ["Carpooling", "Mumbai Metropolitan Region", "Verified commuters"],
+      stack: [],
+      liveUrl: "https://aqua-commute.vercel.app/",
       github: "",
       demo: "",
     },

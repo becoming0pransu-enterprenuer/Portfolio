@@ -103,7 +103,7 @@ export const botFaqItems: BotFaqItem[] = [
     id: "projects",
     question: "What projects has he built?",
     answer:
-      "Featured work: KAVYNX Smart Helmet, Campus Connect (a campus platform he co-founded, covering attendance, academics, student engagement, digital IDs and administration), MoveON (an Indian ride-hailing startup), Magazine Design (college magazines, reports and event branding) and Cyber Drishti (a cyber awareness initiative).",
+      "Featured work: KAVYNX Smart Helmet, Campus Connect (a campus platform he co-founded, covering attendance, academics, student engagement, digital IDs and administration), MoveON (a verified corporate carpooling and daily commute platform for the Mumbai Metropolitan Region), Magazine Design (college magazines, reports and event branding) and Cyber Drishti (a cyber awareness initiative).",
     keywords: [
       "project",
       "projects",
@@ -142,16 +142,22 @@ export const botFaqItems: BotFaqItem[] = [
     id: "moveon",
     question: "What is MoveON?",
     answer:
-      "MoveON is an Indian ride-hailing startup that Pransu is building, with its own brand identity and product vision.",
+      "MoveON is a verified corporate carpooling and daily commute platform for the Mumbai Metropolitan Region that Pransu is building.",
     keywords: [
       "moveon",
+      "aquacommute",
       "startup",
+      "carpooling",
+      "commute",
       "ride",
       "ridehailing",
       "taxi",
       "cab",
       "founder",
       "entrepreneur",
+    ],
+    actions: [
+      { label: "Visit website", href: "https://aqua-commute.vercel.app/" },
     ],
   },
   {
