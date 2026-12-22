@@ -10,6 +10,10 @@ export function CatCompanion() {
   const [eligible, setEligible] = useState(false);
   const [enabled, setEnabled] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [bubble, setBubble] = useState<string | null>(null);
+  const [hopKey, setHopKey] = useState(0);
+  const [petCount, setPetCount] = useState(0);
+  const bubbleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const posRef = useRef({ x: 268, y: 600 });
@@ -311,22 +315,122 @@ export function CatCompanion() {
       }
     };
 
+    const getSectionTip = (count: number): string => {
+      const midY = window.innerHeight * 0.45;
+      const sections: { id: string; tip: string }[] = [
+        { id: "contact", tip: "Say hi by email!" },
+        { id: "education", tip: "B.Sc. CS · Kalyan" },
+        { id: "about", tip: "Code & real products!" },
+        { id: "more-work", tip: "Scroll sideways →" },
+        { id: "work", tip: "Check out the projects!" },
+      ];
+      if (count % 2 === 1) {
+        for (const s of sections) {
+          const sec = document.getElementById(s.id);
+          if (!sec) continue;
+          const r = sec.getBoundingClientRect();
+          if (r.top <= midY && r.bottom >= midY) return s.tip;
+        }
+      }
+      const playful = [
+        "Purr~ 💙",
+        "Meow! Ask Chitragupta!",
+        "Shift+N for a nap",
+        "Keep exploring!",
+        "Pet #5 unlocks zoomies?",
+      ];
+      if (count === 5) return "Zoomies activated!";
+      return playful[count % playful.length];
+    };
+
+    const showBubble = (text: string, ms = 2400) => {
+      if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current);
+      setBubble(text);
+      bubbleTimerRef.current = setTimeout(() => setBubble(null), ms);
+    };
+
+    const triggerPet = () => {
+      setPetCount((prev) => {
+        const next = prev + 1;
+        setHopKey((k) => k + 1);
+        if (stateRef.current === "sleep") {
+          setCatState("sit");
+        }
+        showBubble(getSectionTip(next));
+        scheduleSleep();
+        return next;
+      });
+    };
+
+    const toggleNap = () => {
+      if (stateRef.current === "sleep") {
+        setCatState("sit");
+        setHopKey((k) => k + 1);
+        showBubble("Yawn... I'm awake!");
+        scheduleSleep();
+      } else {
+        stopLoop();
+        velRef.current = { x: 0, y: 0 };
+        setCatState("sleep");
+        showBubble("Goodnight... zzz");
+      }
+    };
+
+    const isNearCat = (x: number, y: number) => {
+      const cx = posRef.current.x + CAT_CONFIG.WIDTH / 2;
+      const cy = posRef.current.y + CAT_CONFIG.HEIGHT / 2;
+      return Math.hypot(x - cx, y - cy) <= 44;
+    };
+
+    const handleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button, input, textarea, [role='dialog']")) return;
+      if (isNearCat(e.clientX, e.clientY)) {
+        triggerPet();
+      }
+    };
+
+    const handleDblClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button, input, textarea, [role='dialog']")) return;
+      if (isNearCat(e.clientX, e.clientY)) {
+        toggleNap();
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.shiftKey && e.key.toLowerCase() === "n") {
+        toggleNap();
+      } else if (e.shiftKey && e.key.toLowerCase() === "p") {
+        triggerPet();
+      }
+    };
+
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     document.addEventListener("pointerleave", handlePointerLeave);
     document.addEventListener("mouseout", handleMouseOut);
     window.addEventListener("resize", handleResize, { passive: true });
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("click", handleClick);
+    window.addEventListener("dblclick", handleDblClick);
+    window.addEventListener("keydown", handleKeyDown);
 
     scheduleSleep();
 
     return () => {
       stopLoop();
       if (sleepTimerRef.current) clearTimeout(sleepTimerRef.current);
+      if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current);
       window.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("pointerleave", handlePointerLeave);
       document.removeEventListener("mouseout", handleMouseOut);
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("click", handleClick);
+      window.removeEventListener("dblclick", handleDblClick);
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [eligible, enabled, reducedMotion]);
 
@@ -345,6 +449,30 @@ export function CatCompanion() {
         filter: "drop-shadow(0 0 8px rgba(59, 130, 246, 0.45))",
       }}
     >
+      {/* Mini contextual speech bubble */}
+      {bubble && (
+        <div className="animate-chat-in pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#3b82f6]/45 bg-[#0d1117]/95 px-2.5 py-1 font-mono text-[10px] font-medium text-[#e8ecf2] shadow-[0_6px_18px_rgba(0,0,0,0.5)] backdrop-blur-md">
+          {bubble}
+          {petCount > 1 && (
+            <span className="ml-1.5 text-[#60a5fa]">×{petCount}</span>
+          )}
+        </div>
+      )}
+
+      {/* Floating hearts/sparkles on pet */}
+      {hopKey > 0 && (
+        <div
+          key={hopKey}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-2 flex justify-center gap-2 text-[11px] font-bold text-[#60a5fa]"
+        >
+          <span className="cat-heart-1">♥</span>
+          <span className="cat-heart-2">✦</span>
+          <span className="cat-heart-3">♥</span>
+        </div>
+      )}
+
+      <div key={`hop-${hopKey}`} className={hopKey > 0 ? "cat-hop h-full w-full" : "h-full w-full"}>
       <svg
         viewBox="0 0 72 68"
         width={CAT_CONFIG.WIDTH}
@@ -713,6 +841,7 @@ export function CatCompanion() {
           </text>
         </g>
       </svg>
+      </div>
     </div>
   );
 }

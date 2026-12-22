@@ -289,6 +289,23 @@ body {
 .cat-zzz-1 { animation: cat-zzz-float 2.4s ease-out infinite; }
 .cat-zzz-2 { animation: cat-zzz-float 2.4s ease-out 1.1s infinite; }
 
+@keyframes cat-happy-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-10px) scale(1.06, 0.94); }
+  65% { transform: translateY(-3px) scale(0.96, 1.04); }
+}
+
+@keyframes cat-heart-rise {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-28px) scale(1.15); }
+}
+
+.cat-hop { animation: cat-happy-hop 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.cat-heart-1 { animation: cat-heart-rise 1.1s ease-out forwards; }
+.cat-heart-2 { animation: cat-heart-rise 1.1s ease-out 0.14s forwards; }
+.cat-heart-3 { animation: cat-heart-rise 1.1s ease-out 0.28s forwards; }
+
 /* Chitragupta SVG character animations */
 @keyframes cg-bob {
   0%, 100% { transform: translateY(0px); }
