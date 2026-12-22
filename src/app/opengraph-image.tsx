@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Pransu Mishra | Software Developer & IoT Innovator";
+export const alt = "Pransu Mishra | Computer Science Student & Aspiring AI/ML Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,35 +22,34 @@ export default async function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "72px 84px",
-          background:
-            "linear-gradient(135deg, #07090d 0%, #0d1626 55%, #0a1b38 100%)",
-          color: "#e8ecf2",
-          border: "2px solid #1d2530",
+          background: "#0a0a0a",
+          color: "#f0ede8",
+          border: "2px solid rgba(240,237,232,0.12)",
         }}
       >
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            maxWidth: 680,
+            maxWidth: 700,
           }}
         >
           <div
             style={{
               fontSize: 22,
               letterSpacing: "0.22em",
-              color: "#60a5fa",
+              color: "#ff5a1f",
               textTransform: "uppercase",
-              marginBottom: 18,
+              marginBottom: 20,
             }}
           >
-            PRANSU.
+            PRANSU / BUILDS
           </div>
           <div
             style={{
-              fontSize: 72,
-              fontWeight: 700,
-              lineHeight: 1.08,
+              fontSize: 70,
+              fontWeight: 400,
+              lineHeight: 1.06,
               marginBottom: 20,
             }}
           >
@@ -58,41 +57,40 @@ export default async function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontSize: 30,
-              color: "#8b93a1",
+              fontSize: 28,
+              color: "rgba(240,237,232,0.65)",
               lineHeight: 1.35,
             }}
           >
-            Software Developer • IoT Innovator
+            Computer Science Student · Aspiring AI/ML Engineer
           </div>
           <div
             style={{
               marginTop: 28,
-              fontSize: 22,
-              color: "#60a5fa",
+              fontSize: 20,
+              color: "rgba(240,237,232,0.45)",
             }}
           >
-            pransu-mishra-portfolio.vercel.app
+            Kalyan, Maharashtra, India
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            width: 280,
-            height: 280,
+            width: 260,
+            height: 260,
             borderRadius: "9999px",
             overflow: "hidden",
-            border: "4px solid #3b82f6",
-            boxShadow: "0 0 48px rgba(59, 130, 246, 0.35)",
+            border: "2px solid rgba(255,90,31,0.55)",
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={photoSrc}
             alt="Pransu Mishra"
-            width={280}
-            height={280}
+            width={260}
+            height={260}
             style={{
               width: "100%",
               height: "100%",
