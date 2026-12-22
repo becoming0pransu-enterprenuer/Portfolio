@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { APPROACH, TIMELINE } from "@/data/site";
+import { APPROACH, SITE, TIMELINE } from "@/data/site";
 
 export function ApproachAndTimeline() {
   return (
@@ -58,7 +58,7 @@ export function ApproachAndTimeline() {
               </span>
             </h2>
             <p className="mt-4 max-w-[26ch] font-mono text-xs leading-relaxed text-ink-40">
-              B.Sc. Computer Science · B. K. Birla Night College, Kalyan · Currently pursuing
+              {SITE.designation} · {SITE.location}
             </p>
           </div>
 

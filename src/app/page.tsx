@@ -4,6 +4,8 @@ import { Header } from "@/components/rb/Header";
 import { HeroAndWork } from "@/components/rb/HeroAndWork";
 import { MoreWork } from "@/components/rb/MoreWork";
 import { SkillsMarquee } from "@/components/rb/SkillsMarquee";
+import { CatCompanionLoader } from "@/components/CatCompanionLoader";
+import { ChatBotLoader } from "@/components/ChatBotLoader";
 
 export default function HomePage() {
   return (
@@ -16,6 +18,12 @@ export default function HomePage() {
         <ApproachAndTimeline />
       </main>
       <FooterContact />
+
+      {/* Interactive Cat Companion (desktop pointer devices only) */}
+      <CatCompanionLoader />
+
+      {/* Chitragupta AI FAQ Assistant */}
+      <ChatBotLoader />
     </div>
   );
 }

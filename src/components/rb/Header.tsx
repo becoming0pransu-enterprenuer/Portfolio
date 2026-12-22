@@ -3,12 +3,38 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { CAT_CONFIG } from "@/data/cat";
 import { NAV_LINKS, SITE } from "@/data/site";
 
 export function Header() {
   const [atTop, setAtTop] = useState(true);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [catEnabled, setCatEnabled] = useState(true);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(CAT_CONFIG.STORAGE_KEY);
+      if (saved === "false") {
+        setCatEnabled(false);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const handleToggleCat = () => {
+    const next = !catEnabled;
+    setCatEnabled(next);
+    try {
+      localStorage.setItem(CAT_CONFIG.STORAGE_KEY, String(next));
+    } catch {
+      // Ignore storage errors
+    }
+    window.dispatchEvent(
+      new CustomEvent(CAT_CONFIG.TOGGLE_EVENT, { detail: { enabled: next } })
+    );
+  };
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -78,17 +104,44 @@ export function Header() {
             ))}
           </nav>
 
-          {/* Right Desktop CTA */}
-          <a
-            href="#contact"
-            className="group hidden min-h-[44px] items-center gap-2.5 rounded-full border border-ink-15 bg-black/25 px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest text-cream backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ember hover:bg-ember hover:text-black md:inline-flex"
-          >
-            <span className="btn-swap">
-              <span>Get in touch</span>
-              <span>Say hello</span>
-            </span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          {/* Right Desktop Controls: Cat Toggle + CTA */}
+          <div className="hidden items-center gap-3 md:flex">
+            <button
+              type="button"
+              onClick={handleToggleCat}
+              aria-label="Toggle cat companion"
+              aria-pressed={catEnabled}
+              title={catEnabled ? "Hide cat companion" : "Show cat companion"}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+                catEnabled
+                  ? "border-ember/60 bg-ember/15 text-ember"
+                  : "border-ink-15 bg-black/25 text-ink-40 hover:text-cream"
+              }`}
+            >
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <circle cx="7" cy="8.5" r="2" />
+                <circle cx="12" cy="6.5" r="2" />
+                <circle cx="17" cy="8.5" r="2" />
+                <path d="M12 11c-3.1 0-5.5 2.4-5.5 5.2 0 1.8 1.3 3.3 3 3.3.9 0 1.7-.4 2.5-.4s1.6.4 2.5.4c1.7 0 3-1.5 3-3.3 0-2.8-2.4-5.2-5.5-5.2z" />
+              </svg>
+            </button>
+
+            <a
+              href="#contact"
+              className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-ink-15 bg-black/25 px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest text-cream backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ember hover:bg-ember hover:text-black"
+            >
+              <span className="btn-swap">
+                <span>Get in touch</span>
+                <span>Say hello</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
 
           {/* Mobile Staggered Hamburger */}
           <button
