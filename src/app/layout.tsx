@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import {
   certifications,
   contactData,
@@ -19,6 +19,13 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "700"],
   variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -170,9 +177,31 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} dark`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--blue)]/30 selection:text-white">
+        {/* Hidden shared SVG gradient for Instagram brand icon */}
+        <svg
+          width="0"
+          height="0"
+          aria-hidden="true"
+          className="pointer-events-none absolute"
+        >
+          <defs>
+            <linearGradient
+              id="pransu-ig-gradient"
+              x1="0%"
+              y1="100%"
+              x2="100%"
+              y2="0%"
+            >
+              <stop offset="0%" stopColor="#F58529" />
+              <stop offset="35%" stopColor="#DD2A7B" />
+              <stop offset="70%" stopColor="#8134AF" />
+              <stop offset="100%" stopColor="#515BD4" />
+            </linearGradient>
+          </defs>
+        </svg>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -1,8 +1,9 @@
 import { skillsData } from "@/data/portfolio";
+import { BrandChip } from "@/components/BrandChip";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 
-/** Grouped skills section with hover-lifting chips that highlight blue. */
+/** Grouped skills section with BrandChip monospace pills and original brand logos. */
 export function Skills() {
   return (
     <section id="skills" className="py-20 sm:py-24">
@@ -19,11 +20,8 @@ export function Skills() {
 
                 <ul className="mt-4 flex flex-wrap gap-2.5">
                   {group.items.map((skill) => (
-                    <li
-                      key={`${group.category}-${skill}`}
-                      className="cursor-default rounded-xl border border-[var(--line)] bg-[var(--surface2)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--blue)] hover:bg-[var(--blue)]/15 hover:text-[var(--blue2)] hover:shadow-[0_6px_18px_-6px_var(--glow)]"
-                    >
-                      {skill}
+                    <li key={`${group.category}-${skill}`}>
+                      <BrandChip iconKey={skill} label={skill} />
                     </li>
                   ))}
                 </ul>

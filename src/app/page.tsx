@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { BrandChip } from "@/components/BrandChip";
 import { CatCompanionLoader } from "@/components/CatCompanionLoader";
 import { Certifications } from "@/components/Certifications";
 import { ChatBotLoader } from "@/components/ChatBotLoader";
@@ -58,86 +59,62 @@ export default function HomePage() {
         </div>
 
         <footer className="border-t border-[var(--line)] px-[clamp(24px,6vw,90px)] pt-8 pb-28 text-center text-sm text-[var(--muted)] min-[861px]:pb-8">
-          <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <span>{siteConfig.footerText}</span>
-            <span aria-hidden="true">•</span>
-            <a
-              href={`mailto:${contactData.email}`}
-              className="transition-colors hover:text-[var(--blue2)]"
-            >
-              {contactData.email}
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href={contactData.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Pransu Mishra on LinkedIn"
-              className="transition-colors hover:text-[var(--blue2)]"
-            >
-              LinkedIn
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href={contactData.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Pransu Mishra on Instagram"
-              className="transition-colors hover:text-[var(--blue2)]"
-            >
-              Instagram
-            </a>
-            {contactData.x && (
-              <>
-                <span aria-hidden="true">•</span>
-                <a
+          <div className="mx-auto flex max-w-[1100px] flex-col items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <BrandChip
+                iconKey="email"
+                label={contactData.email}
+                href={`mailto:${contactData.email}`}
+                ariaLabel={`Send email to ${contactData.email}`}
+              />
+              <BrandChip
+                iconKey="linkedin"
+                label="LinkedIn"
+                href={contactData.linkedin}
+                ariaLabel="Pransu Mishra on LinkedIn"
+              />
+              <BrandChip
+                iconKey="instagram"
+                label="Instagram"
+                href={contactData.instagram}
+                ariaLabel="Pransu Mishra on Instagram"
+              />
+              {contactData.x && (
+                <BrandChip
+                  iconKey="x"
+                  label="X"
                   href={contactData.x}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pransu Mishra on X"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--blue2)]"
-                >
-                  <svg
-                    className="h-3.5 w-3.5"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
-                  <span>X</span>
-                </a>
-              </>
-            )}
-            {contactData.medium && (
-              <>
-                <span aria-hidden="true">•</span>
-                <a
+                  ariaLabel="Pransu Mishra on X"
+                />
+              )}
+              {contactData.medium && (
+                <BrandChip
+                  iconKey="medium"
+                  label="Medium"
                   href={contactData.medium}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pransu Mishra on Medium"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--blue2)]"
-                >
-                  <svg
-                    className="h-3.5 w-3.5"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
-                  </svg>
-                  <span>Medium</span>
-                </a>
-              </>
-            )}
-            <span aria-hidden="true">•</span>
-            <a
-              href={siteConfig.url}
-              className="text-[var(--blue2)] transition-colors hover:underline"
-            >
-              {siteConfig.url.replace(/^https?:\/\//, "")}
-            </a>
+                  ariaLabel="Pransu Mishra on Medium"
+                />
+              )}
+              {contactData.campusConnectUrl && (
+                <BrandChip
+                  iconKey="globe"
+                  label="Campus Connect"
+                  href={contactData.campusConnectUrl}
+                  ariaLabel="Campus Connect website"
+                />
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
+              <span>{siteConfig.footerText}</span>
+              <span aria-hidden="true">•</span>
+              <a
+                href={siteConfig.url}
+                className="text-[var(--blue2)] transition-colors hover:underline"
+              >
+                {siteConfig.url.replace(/^https?:\/\//, "")}
+              </a>
+            </div>
           </div>
         </footer>
       </main>
