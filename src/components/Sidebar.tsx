@@ -5,7 +5,7 @@ import { COMMAND_PALETTE_EVENT } from "@/components/CommandPalette";
 import { CAT_CONFIG } from "@/data/cat";
 import { navItems, siteConfig } from "@/data/portfolio";
 
-/** Fixed left sidebar on desktop (>860px) and fixed top scrollable bar on mobile (<=860px). */
+/** Interactive bluish black & white sidebar (>860px) and scrollable top bar (<=860px). */
 export function Sidebar() {
   const [activeId, setActiveId] = useState<string>(navItems[0].id);
   const [catEnabled, setCatEnabled] = useState(true);
@@ -64,23 +64,25 @@ export function Sidebar() {
 
   return (
     <header
-      className="fixed top-0 left-0 z-40 w-full border-b border-[var(--line)] bg-[rgba(7,9,13,0.84)] backdrop-blur-xl min-[861px]:bottom-0 min-[861px]:flex min-[861px]:w-[240px] min-[861px]:flex-col min-[861px]:justify-between min-[861px]:border-r min-[861px]:border-b-0"
+      className="fixed top-0 left-0 z-40 w-full border-b border-white/10 bg-[rgba(7,9,13,0.88)] backdrop-blur-xl min-[861px]:bottom-0 min-[861px]:flex min-[861px]:w-[240px] min-[861px]:flex-col min-[861px]:justify-between min-[861px]:border-r min-[861px]:border-b-0"
       style={{
         paddingTop: "env(safe-area-inset-top, 0px)",
         paddingLeft: "env(safe-area-inset-left, 0px)",
         paddingRight: "env(safe-area-inset-right, 0px)",
       }}
     >
-      {/* Top / Brand + Nav */}
-      <div className="flex flex-col min-[861px]:pt-9">
-        <div className="flex items-center justify-between px-5 py-3.5 min-[861px]:px-7 min-[861px]:py-0 min-[861px]:pb-6">
+      {/* Top / Brand + Interactive Menu */}
+      <div className="flex flex-col min-[861px]:pt-8">
+        <div className="flex items-center justify-between px-5 py-3.5 min-[861px]:px-6 min-[861px]:py-0 min-[861px]:pb-6">
           <a
             href="#home"
             aria-label="Pransu Mishra — Home"
-            className="font-heading text-xl font-bold tracking-wider text-[var(--text)] transition-opacity hover:opacity-90"
+            className="font-heading text-xl font-bold tracking-wider text-white transition-all duration-200 hover:tracking-widest"
           >
             {siteConfig.brand}
-            <span className="text-[var(--blue)]">.</span>
+            <span className="text-[var(--blue)] drop-shadow-[0_0_8px_var(--blue)]">
+              .
+            </span>
           </a>
 
           <button
@@ -88,7 +90,7 @@ export function Sidebar() {
             onClick={() => window.dispatchEvent(new Event(COMMAND_PALETTE_EVENT))}
             aria-label="Open command palette"
             title="Quick search (Ctrl+K)"
-            className="hidden items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface2)] px-2 py-1 text-[11px] font-medium text-[var(--muted)] transition-colors hover:border-[var(--blue)] hover:text-[var(--text)] min-[861px]:inline-flex"
+            className="hidden items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 font-mono text-[11px] font-medium text-[var(--muted)] transition-all duration-200 hover:border-[var(--blue)] hover:bg-[var(--blue)]/15 hover:text-white min-[861px]:inline-flex"
           >
             <span>⌘K</span>
           </button>
@@ -105,22 +107,56 @@ export function Sidebar() {
 
         <nav
           aria-label="Primary navigation"
-          className="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-[var(--line)] px-4 py-2 min-[861px]:flex-col min-[861px]:items-stretch min-[861px]:gap-1 min-[861px]:border-t-0 min-[861px]:px-4 min-[861px]:py-0"
+          className="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 min-[861px]:flex-col min-[861px]:items-stretch min-[861px]:gap-1 min-[861px]:border-t-0 min-[861px]:px-3 min-[861px]:py-0"
         >
-          {navItems.map((item) => {
+          {navItems.map((item, idx) => {
             const isActive = activeId === item.id;
+            const num = String(idx + 1).padStart(2, "0");
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={isActive ? "page" : undefined}
-                className={`shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 min-[861px]:rounded-l-none min-[861px]:rounded-r-lg min-[861px]:border-l-2 min-[861px]:px-4 min-[861px]:py-2.5 ${
+                className={`group relative flex shrink-0 items-center justify-between rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 min-[861px]:border min-[861px]:px-3.5 min-[861px]:py-2.5 ${
                   isActive
-                    ? "bg-[var(--surface2)] text-[var(--text)] min-[861px]:border-[var(--blue)]"
-                    : "border-transparent text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                    ? "bg-gradient-to-r from-[var(--blue)]/20 via-white/[0.06] to-transparent text-white shadow-[0_0_20px_-10px_var(--glow)] min-[861px]:border-white/15"
+                    : "border-transparent text-[var(--muted)] hover:bg-white/[0.04] hover:text-white min-[861px]:hover:translate-x-1"
                 }`}
               >
-                {item.label}
+                {/* Glowing left active bar on desktop */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-1.5 bottom-1.5 left-0 hidden w-[3px] rounded-r-full transition-all duration-200 min-[861px]:block ${
+                    isActive
+                      ? "bg-[var(--blue2)] shadow-[0_0_10px_var(--blue)] opacity-100"
+                      : "bg-white/40 opacity-0 group-hover:opacity-60"
+                  }`}
+                />
+
+                <span className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className={`hidden font-mono text-[10px] transition-colors min-[861px]:inline ${
+                      isActive
+                        ? "text-[var(--blue2)]"
+                        : "text-[var(--muted)]/60 group-hover:text-[var(--blue2)]"
+                    }`}
+                  >
+                    {num}
+                  </span>
+                  <span>{item.label}</span>
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className={`hidden font-mono text-xs transition-all duration-200 min-[861px]:inline ${
+                    isActive
+                      ? "translate-x-0 text-[var(--blue2)] opacity-100"
+                      : "-translate-x-1 text-white/40 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                  }`}
+                >
+                  →
+                </span>
               </a>
             );
           })}
@@ -128,7 +164,7 @@ export function Sidebar() {
       </div>
 
       {/* Desktop Footer Status + Cat Toggle */}
-      <div className="hidden items-center justify-between border-t border-[var(--line)] px-6 py-5 min-[861px]:flex">
+      <div className="hidden items-center justify-between border-t border-white/10 px-5 py-4 min-[861px]:flex">
         <div className="flex items-center gap-2.5 text-xs font-medium text-[var(--muted)]">
           <span className="relative flex h-2.5 w-2.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -146,7 +182,7 @@ export function Sidebar() {
           className={`inline-flex h-7 w-7 items-center justify-center rounded-lg border transition-colors ${
             catEnabled
               ? "border-[var(--blue)]/60 bg-[var(--blue)]/15 text-[var(--blue2)]"
-              : "border-[var(--line)] bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--text)]"
+              : "border-white/15 bg-white/[0.04] text-[var(--muted)] hover:text-white"
           }`}
         >
           <svg

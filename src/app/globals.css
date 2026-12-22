@@ -435,6 +435,67 @@ h4,
   opacity: 1;
 }
 
+/* 3D Hero stage & bluish black-and-white interactive orbit rings */
+@keyframes orbit-tilt-cw {
+  0% {
+    transform: translateZ(-26px) rotateX(68deg) rotateY(-12deg) rotateZ(0deg);
+  }
+  100% {
+    transform: translateZ(-26px) rotateX(68deg) rotateY(-12deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-tilt-ccw {
+  0% {
+    transform: translateZ(-8px) rotateX(74deg) rotateY(22deg) rotateZ(360deg);
+  }
+  100% {
+    transform: translateZ(-8px) rotateX(74deg) rotateY(22deg) rotateZ(0deg);
+  }
+}
+
+.hero-3d-stage {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.hero-3d-card {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-orbit-outer {
+  transform-style: preserve-3d;
+  animation: orbit-tilt-cw 18s linear infinite;
+}
+
+.hero-orbit-inner {
+  transform-style: preserve-3d;
+  animation: orbit-tilt-ccw 14s linear infinite;
+}
+
+.hero-depth-core {
+  transform: translateZ(24px);
+}
+
+.hero-depth-badge {
+  transform: translateZ(46px);
+}
+
+/* Subtle perspective floor grid accent in hero */
+.hero-floor-grid {
+  background-image:
+    linear-gradient(to right, rgba(232, 236, 242, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(600px) rotateX(62deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 90%);
+}
+
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
